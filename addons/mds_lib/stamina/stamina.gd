@@ -17,6 +17,13 @@ signal not_enough_stamina()
 		stamina_changed.emit(stamina_quantity)
 @export var stamina_max_quantity: float = 100.0
 @export var stamina_refill_per_second: float = 5.0
+@export var disabled: bool = false:
+	set(new_value):
+		disabled = new_value
+		if disabled:
+			%Timer.stop()
+		else:
+			%Timer.start()
 #endregion
 
 #region Godot's Lifecycle
@@ -33,9 +40,12 @@ func consume_stamina(quantity: float):
 		not_enough_stamina.emit()
 
 func refill_stamina_per_second():
+	if disabled:
+		return
+
 	if stamina_quantity >= stamina_max_quantity:
 		return
-	
+
 	stamina_quantity = min(stamina_quantity + stamina_refill_per_second, stamina_max_quantity)
 	stamina_refilled.emit(stamina_quantity)
 

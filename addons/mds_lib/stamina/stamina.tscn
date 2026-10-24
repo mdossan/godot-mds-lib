@@ -6,6 +6,7 @@
 script = ExtResource("1_irkur")
 
 [node name="Timer" type="Timer" parent="." unique_id=293850004]
+unique_name_in_owner = true
 autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="refill_stamina_per_second"]
