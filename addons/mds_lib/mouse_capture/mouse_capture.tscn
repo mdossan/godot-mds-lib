@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dwx6u30fv4jq3"]
+
+[ext_resource type="Script" uid="uid://dffyssrgtyyx6" path="res://addons/mds_lib/mouse_capture/mouse_capture.gd" id="1_rcdpe"]
+
+[node name="MouseCapture" type="Node" unique_id=1489185233]
+script = ExtResource("1_rcdpe")
