@@ -20,6 +20,8 @@ var forward_input: float = 0.0
 var right_input: float = 0.0
 var left_input: float = 0.0
 
+var previous_velocity: Vector3 = Vector3.ZERO
+
 func _ready() -> void:
 	parent.set_meta(META, self)
 
@@ -69,7 +71,8 @@ func _physics_process(delta: float):
 		left = -parent.global_basis.x
 	
 	var target_velocity = (forward + backward + left + right).normalized() * speed
-	parent.velocity = target_velocity
+	parent.velocity = previous_velocity.lerp(target_velocity, .1)
+	previous_velocity = parent.velocity
 	parent.move_and_slide()
 	direction_changed.emit(
 		right_input - left_input,
