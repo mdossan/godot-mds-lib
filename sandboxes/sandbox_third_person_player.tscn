@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://chstbq1jfd1v5" path="res://addons/mds_lib/dynamic_camera/dynamic_camera.tscn" id="4_bw2xn"]
 [ext_resource type="PackedScene" uid="uid://c2234t62dmne2" path="res://addons/mds_lib/camera_control_3d/camera_control_3d.tscn" id="4_gl3vl"]
 [ext_resource type="Script" uid="uid://beis7scpne5jy" path="res://addons/mds_lib/gravity_3d/gravity_3d.gd" id="4_wfa6s"]
+[ext_resource type="PackedScene" uid="uid://dwx6u30fv4jq3" path="res://addons/mds_lib/mouse_capture/mouse_capture.tscn" id="6_gl3vl"]
+[ext_resource type="PackedScene" uid="uid://djy1fwqi2qqy3" path="res://addons/mds_lib/look_at/look_at.tscn" id="7_opgqk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_27qor"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -21,6 +23,8 @@ tonemap_mode = 2
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c0rew"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_kfal5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_347tg"]
 
 [node name="SandboxThirdPersonPlayer" type="Node3D" unique_id=657356223]
 
@@ -61,16 +65,25 @@ node_vertical = NodePath("../CameraPivot")
 
 [node name="CameraPivot" type="Node3D" parent="CharacterBody3D" unique_id=1075906209]
 
+[node name="DynamicCamera" parent="CharacterBody3D/CameraPivot" unique_id=678613979 node_paths=PackedStringArray("camera_position_target") instance=ExtResource("4_bw2xn")]
+camera_position_target = NodePath("../CameraPositionTarget")
+
 [node name="CameraPositionTarget" type="Marker3D" parent="CharacterBody3D/CameraPivot" unique_id=539203376]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5200756, 4.1013365)
-
-[node name="DynamicCamera" parent="CharacterBody3D/CameraPivot/CameraPositionTarget" unique_id=678613979 node_paths=PackedStringArray("camera_position_target", "look_at_target") instance=ExtResource("4_bw2xn")]
-camera_position_target = NodePath("..")
-look_at_target = NodePath("../../..")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.709995, 1.398354)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=265924953]
 shape = SubResource("CapsuleShape3D_c0rew")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=245431793]
 mesh = SubResource("CapsuleMesh_kfal5")
+
+[node name="MouseCapture" parent="CharacterBody3D" unique_id=1489185233 instance=ExtResource("6_gl3vl")]
+
+[node name="LookAt" parent="CharacterBody3D" unique_id=133503969 node_paths=PackedStringArray("source", "target") instance=ExtResource("7_opgqk")]
+source = NodePath("../CameraPivot/CameraPositionTarget")
+target = NodePath("../MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1684321229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2982063, 0, -9.850658)
+mesh = SubResource("BoxMesh_347tg")
