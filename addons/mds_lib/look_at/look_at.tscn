@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://djy1fwqi2qqy3"]
+
+[ext_resource type="Script" uid="uid://cieejgchr5wgg" path="res://addons/mds_lib/look_at/look_at.gd" id="1_iyf14"]
+
+[node name="LookAt" type="Node3D" unique_id=133503969]
+script = ExtResource("1_iyf14")
