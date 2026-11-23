@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cobtkr1ywvl8l"]
 
-[ext_resource type="Script" uid="uid://bqll3fqjmr547" path="res://tests/skills/camera_control/test_camera_control.gd" id="1_qj7q5"]
-[ext_resource type="PackedScene" uid="uid://c2234t62dmne2" path="res://addons/mds_lib/camera_control_3d/camera_control_3d.tscn" id="2_wb8ic"]
+[ext_resource type="Script" uid="uid://bqll3fqjmr547" path="res://tests/camera_control_3d/test_camera_control.gd" id="1_wm7mj"]
+[ext_resource type="PackedScene" uid="uid://c2234t62dmne2" path="res://addons/mds_lib/camera_control_3d/camera_control_3d.tscn" id="2_mgw6s"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qj7q5"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -24,7 +24,7 @@ size = Vector3(1, 2, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_wb8ic"]
 
 [node name="TestCameraControl" type="Node" unique_id=14694478]
-script = ExtResource("1_qj7q5")
+script = ExtResource("1_wm7mj")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=639162870]
 environment = SubResource("Environment_qjcac")
@@ -35,7 +35,7 @@ shadow_enabled = true
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1397758676]
 
-[node name="CameraControl" parent="CharacterBody3D" unique_id=82876333 node_paths=PackedStringArray("parent", "node_horizontal", "node_vertical", "camera_3d") instance=ExtResource("2_wb8ic")]
+[node name="CameraControl" parent="CharacterBody3D" unique_id=82876333 node_paths=PackedStringArray("parent", "node_horizontal", "node_vertical", "camera_3d") instance=ExtResource("2_mgw6s")]
 parent = NodePath("..")
 node_horizontal = NodePath("../CameraMount")
 node_vertical = NodePath("../CameraMount")

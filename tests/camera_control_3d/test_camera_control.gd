@@ -23,25 +23,19 @@ func test() -> void:
 	Assert.equal(bottom_box_is_visible, true, "Bottom box should be visible")
 
 func _on_right_box_notifier_screen_entered() -> void:
-	print("RightBox is visible")
 	right_box_is_visible = true
 
 func _on_right_box_notifier_screen_exited() -> void:
-	print("RightBox is not visible")
 	right_box_is_visible = false
 
 func _on_left_box_notifier_screen_entered() -> void:
-	print("LeftBox is visible")
 	left_box_is_visible = true
 
 func _on_left_box_notifier_screen_exited() -> void:
-	print("LeftBox is not visible")
 	left_box_is_visible = false
 
 func _on_bottom_box_notifier_screen_entered() -> void:
-	print("BottomBox is visible")
 	bottom_box_is_visible = true
 
 func _on_bottom_box_notifier_screen_exited() -> void:
-	print("BottomBox is not visible")
 	bottom_box_is_visible = false
