@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://chstbq1jfd1v5"]
+
+[ext_resource type="Script" uid="uid://cdyyhfqtenrn5" path="res://addons/mds_lib/dynamic_camera/dynamic_camera.gd" id="1_ujdf5"]
+
+[node name="DynamicCamera" type="Node3D" unique_id=678613979]
+top_level = true
+script = ExtResource("1_ujdf5")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=426328246]
