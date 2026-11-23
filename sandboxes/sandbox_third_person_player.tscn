@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://cshbyiyy1bjh" path="res://addons/mds_lib/jump_3d/jump_3d.tscn" id="1_bw2xn"]
 [ext_resource type="PackedScene" uid="uid://iogt3j27eyfc" path="res://addons/mds_lib/movement_3d/movement_3d.tscn" id="2_wfa6s"]
-[ext_resource type="Script" uid="uid://bug6od6p0x2j7" path="res://addons/mds_lib/skills/camera_control/mds_camera_control_skill_3d.gd" id="3_uqocf"]
-[ext_resource type="Script" uid="uid://beis7scpne5jy" path="res://addons/mds_lib/behaviors/mds_gravity_behavior_3d/mds_gravity_behavior_3d.gd" id="4_wfa6s"]
+[ext_resource type="Script" uid="uid://bug6od6p0x2j7" path="res://addons/mds_lib/camera_control_3d/camera_control_3d.gd" id="3_uqocf"]
+[ext_resource type="Script" uid="uid://beis7scpne5jy" path="res://addons/mds_lib/gravity_3d/gravity_3d.gd" id="4_wfa6s"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c0rew"]
 
@@ -38,10 +38,12 @@ script = ExtResource("4_wfa6s")
 character_body_3d = NodePath("..")
 metadata/_custom_type_script = "uid://beis7scpne5jy"
 
-[node name="MdsCameraControlSkill3D" type="Node3D" parent="CharacterBody3D" unique_id=2076005990 node_paths=PackedStringArray("node_vertical", "node_horizontal")]
+[node name="MdsCameraControlSkill3D" type="Node3D" parent="CharacterBody3D" unique_id=2076005990 node_paths=PackedStringArray("parent", "node_horizontal", "node_vertical", "camera_3d")]
 script = ExtResource("3_uqocf")
-node_vertical = NodePath(".")
+parent = NodePath("..")
 node_horizontal = NodePath("..")
+node_vertical = NodePath(".")
+camera_3d = NodePath("Camera3D")
 metadata/_custom_type_script = "uid://bug6od6p0x2j7"
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D/MdsCameraControlSkill3D" unique_id=189679287]
