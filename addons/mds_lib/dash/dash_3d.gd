@@ -21,9 +21,6 @@ func _input(event: InputEvent) -> void:
 	if disabled:
 		return
 
-	if not is_multiplayer_authority():
-		return
-
 	if event.is_action_pressed(dash_action):
 		dash_started.emit()
 		current_dash_frame = 0
@@ -31,9 +28,6 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if disabled:
-		return
-
-	if not is_multiplayer_authority():
 		return
 
 	if not is_dashing:
