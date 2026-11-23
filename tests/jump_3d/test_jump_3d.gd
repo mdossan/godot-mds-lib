@@ -1,6 +1,8 @@
-class_name TestJump extends MdsTestScene
+class_name TestJump extends TestScene
+
+@onready var character_body_3d: CharacterBody3D = %CharacterBody3D
 
 func test():
-	await input_press("jump")
+	TestInput.press("jump")
 	await wait_physics_frames(10)
-	assert_gt(%CharacterBody3D.position.y, 1, "Jump was done")
+	Assert.greater_than(character_body_3d.position.y, 1, "Jump was done")

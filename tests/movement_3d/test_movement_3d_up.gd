@@ -1,8 +1,8 @@
-class_name TestMovement3DUp extends MdsTestScene
+class_name TestMovement3DUp extends TestScene
 
 @onready var character_body_3d: CharacterBody3D = %CharacterBody3D
 
 func test():
-	await input_press("up")
-	await wait_physics_frame()
-	assert_lt(character_body_3d.position.z, 0, "position.z should be < 0")
+	TestInput.press("up")
+	await wait_physics_frames(10)
+	Assert.less_than(character_body_3d.position.z, 0, "position.z should be < 0")

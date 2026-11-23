@@ -1,26 +1,26 @@
-extends MdsTestScene
+extends TestScene
 
 var right_box_is_visible: bool = false
 var left_box_is_visible: bool = false
 var bottom_box_is_visible: bool = false
 
 func test() -> void:
-	input_mouse(32, 0) # 
+	TestInput.move_mouse_relative(32, 0) # 
 	await wait_physics_frames(10)
-	assert_eq(right_box_is_visible, true, "Right box should be visible")
-	assert_eq(left_box_is_visible, false, "Left box should not be visible")
-	assert_eq(bottom_box_is_visible, false, "Bottom box should not be visible")
-	input_mouse(-64, 0)
+	Assert.equal(right_box_is_visible, true, "Right box should be visible")
+	Assert.equal(left_box_is_visible, false, "Left box should not be visible")
+	Assert.equal(bottom_box_is_visible, false, "Bottom box should not be visible")
+	TestInput.move_mouse_relative(-64, 0)
 	await wait_physics_frames(10)
-	assert_eq(right_box_is_visible, false, "Right box should not be visible")
-	assert_eq(left_box_is_visible, true, "Left box should be visible")
-	assert_eq(bottom_box_is_visible, false, "Bottom box should not be visible")
-	input_mouse(32, 0) # Reset to initial position
-	input_mouse(0, 64)
+	Assert.equal(right_box_is_visible, false, "Right box should not be visible")
+	Assert.equal(left_box_is_visible, true, "Left box should be visible")
+	Assert.equal(bottom_box_is_visible, false, "Bottom box should not be visible")
+	TestInput.move_mouse_relative(32, 0) # Reset to initial position
+	TestInput.move_mouse_relative(0, 64)
 	await wait_physics_frames(10)
-	assert_eq(right_box_is_visible, false, "Right box should not be visible")
-	assert_eq(left_box_is_visible, false, "Left box should not be visible")
-	assert_eq(bottom_box_is_visible, true, "Bottom box should be visible")
+	Assert.equal(right_box_is_visible, false, "Right box should not be visible")
+	Assert.equal(left_box_is_visible, false, "Left box should not be visible")
+	Assert.equal(bottom_box_is_visible, true, "Bottom box should be visible")
 
 func _on_right_box_notifier_screen_entered() -> void:
 	print("RightBox is visible")

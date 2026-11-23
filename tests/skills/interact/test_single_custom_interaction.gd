@@ -1,6 +1,8 @@
-extends MdsTestScene
+class_name TestSingleCustomInteraction extends TestScene
+
+@onready var interaction_custom: InteractionCustom = %MdsInteractionCustom
 
 func test():
-	await input_press("interact")
-	await %MdsInteractionCustom.interacting
-	assert_is_valid(true, "Interaction was recorded")
+	TestInput.press("interact")
+	await interaction_custom.interacting
+	Assert.is_true(true, "Interaction was recorded")
