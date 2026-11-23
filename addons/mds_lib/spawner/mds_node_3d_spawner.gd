@@ -1,4 +1,4 @@
-class_name MdsNode3DSpawner
+class_name Node3DSpawner
 extends MultiplayerSpawner
 
 func _enter_tree() -> void:
@@ -23,7 +23,7 @@ var callables: Dictionary[String, Callable] = {
 	"drop_item": func(node: Node3D):
 		if !is_instance_valid(node):
 			return
-		var new_item: MdsItem3D = node.get_meta(MdsItem3D.META)
+		var new_item: Item3D = node.get_meta(Item3D.META)
 		new_item.dropped.emit()
 }
 

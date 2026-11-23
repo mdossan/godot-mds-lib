@@ -1,6 +1,6 @@
 class_name TestLifeTakeDamage extends MdsTestScene
 
-@onready var mds_life: MdsLife = %Life
+@onready var mds_life: Life = %Life
 
 var damage_taken_emitted: bool = false
 

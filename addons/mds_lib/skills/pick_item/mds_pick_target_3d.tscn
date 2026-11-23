@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ckjm2lcfiet0h" path="res://addons/mds_lib/skills/pick_item/mds_pick_target_3d.gd" id="1_30kh7"]
 [ext_resource type="Shape3D" uid="uid://b5k28rt8gt0hp" path="res://addons/mds_lib/interactable_3d/interactable_3d_default_shape.tres" id="2_h73gk"]
 
-[node name="MdsPickTarget3D" type="Area3D"]
+[node name="PickTarget3D" type="Area3D"]
 collision_layer = 1073741824
 collision_mask = 2147483648
 script = ExtResource("1_30kh7")

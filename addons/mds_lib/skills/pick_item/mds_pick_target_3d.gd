@@ -1,6 +1,6 @@
-class_name MdsPickTarget3D extends Area3D
+class_name PickTarget3D extends Area3D
 
-@export var parent: MdsItem3D
+@export var parent: Item3D
 @export var shape: Shape3D
 @export var auto_pick: bool = false
 

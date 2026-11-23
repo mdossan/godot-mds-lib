@@ -1,4 +1,4 @@
-class_name MdsCameraControl3D extends Node3D
+class_name CameraControl3D extends Node3D
 
 static var META: String = "mds_camera_control_3d"
 

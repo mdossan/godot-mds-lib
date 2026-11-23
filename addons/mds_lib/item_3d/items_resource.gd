@@ -1,3 +1,3 @@
-class_name MdsItemsResource extends Resource
+class_name ItemsResource extends Resource
 
-@export var data: Dictionary[String, MdsItemResource]
+@export var data: Dictionary[String, ItemResource]

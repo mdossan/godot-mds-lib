@@ -1,4 +1,4 @@
-class_name MdsGravityBehavior3D extends Node3D
+class_name Gravity3D extends Node3D
 
 @export var character_body_3d: CharacterBody3D
 @export var gravity_force: float = 9.8

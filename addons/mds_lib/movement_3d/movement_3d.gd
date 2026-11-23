@@ -1,4 +1,4 @@
-class_name MdsMovement3D extends Node3D
+class_name Movement3D extends Node3D
 
 static var META: String = "mds_movement_3d"
 

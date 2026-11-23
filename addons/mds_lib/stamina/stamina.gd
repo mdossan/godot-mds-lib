@@ -1,4 +1,4 @@
-class_name MdsStamina extends Node
+class_name Stamina extends Node
 
 static var META: String = "mds_stamina"
 

@@ -1,4 +1,4 @@
-class_name MdsCameraShaker3D extends Node3D
+class_name CameraShaker3D extends Node3D
 
 static var META: String = "mds_camera_shaker_3d"
 static var GROUP: String = "mds_camera_shaker_3d"

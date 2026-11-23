@@ -1,20 +1,20 @@
-class_name MdsItem3D extends Node3D
+class_name Item3D extends Node3D
 
 static var META = "mds_item_3d"
 
 signal picked()
 signal dropped()
-signal dropped_from_inventory(inventory: MdsInventory3D)
-signal used(item: MdsItem3D, inventory: MdsInventory3D)
+signal dropped_from_inventory(inventory: Inventory3D)
+signal used(item: Item3D, inventory: Inventory3D)
 
 @export var parent: Node3D
-@export var item_resource: MdsItemResource:
+@export var item_resource: ItemResource:
 	set(new_value):
 		item_resource = new_value
 		#if item_resource:
 			#%Mesh.mesh = item_resource.mesh
 		update_configuration_warnings()
-@export var inventory: MdsInventory3D: set = set_inventory
+@export var inventory: Inventory3D: set = set_inventory
 
 var item_unique_id: int = ResourceUID.create_id()
 var item_timestamp: float = Time.get_unix_time_from_system()
@@ -33,7 +33,7 @@ func _ready() -> void:
 
 #endregion
 
-func set_inventory(new_inventory: MdsInventory3D):
+func set_inventory(new_inventory: Inventory3D):
 	inventory = new_inventory
 	if is_multiplayer_authority():
 		remote_set_inventory.rpc(new_inventory.get_path())

@@ -1,6 +1,6 @@
 class_name TestLifeDead extends MdsTestScene
 
-@onready var mds_life: MdsLife = %Life
+@onready var mds_life: Life = %Life
 
 var dead_emitted: bool = false
 

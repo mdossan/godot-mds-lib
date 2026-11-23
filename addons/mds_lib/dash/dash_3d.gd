@@ -39,7 +39,6 @@ func _physics_process(delta: float) -> void:
 	if not is_dashing:
 		return
 
-	#character_body.velocity = 
 	character_body.move_and_collide(-global_basis.z * dash_force * delta)
 	dash_ended.emit()
 	if current_dash_frame < dash_frame_number:

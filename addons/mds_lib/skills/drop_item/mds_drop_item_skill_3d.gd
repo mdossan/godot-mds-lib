@@ -1,12 +1,12 @@
-class_name MdsDropSkill3D extends Node3D
+class_name DropSkill3D extends Node3D
 
 static var META = "mds_drop_skill_3d"
 
 signal dropped
 
 @export var parent: Node3D
-@export var item_to_drop: MdsItem3D
-@export var mds_inventory: MdsInventory3D
+@export var item_to_drop: Item3D
+@export var mds_inventory: Inventory3D
 
 func _input(event: InputEvent):
 	if get_multiplayer_authority() != multiplayer.get_unique_id():

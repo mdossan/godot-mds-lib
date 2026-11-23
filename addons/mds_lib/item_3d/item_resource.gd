@@ -1,4 +1,4 @@
-class_name MdsItemResource extends Resource
+class_name ItemResource extends Resource
 
 @export var item_id: String = "default_item"
 @export var item_label: String = "DefaultItem"
@@ -7,4 +7,4 @@ class_name MdsItemResource extends Resource
 @export var quantity: int = 1
 @export var pickable: bool = true
 @export var mesh: Mesh
-@export var usage: MdsItemUsage
+@export var usage: ItemUsage

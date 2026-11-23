@@ -1,4 +1,4 @@
-@abstract class_name MdsItemUsage extends Resource
+@abstract class_name ItemUsage extends Resource
 
 @abstract
-func use(item: MdsItem3D)
+func use(item: Item3D)

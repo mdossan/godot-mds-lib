@@ -1,4 +1,4 @@
-class_name MdsLife extends Node
+class_name Life extends Node
 
 static var META = "mds_life"
 

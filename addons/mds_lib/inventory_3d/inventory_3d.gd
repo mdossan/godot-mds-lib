@@ -1,8 +1,8 @@
-class_name MdsInventory3D extends Node3D
+class_name Inventory3D extends Node3D
 
 static var META: String = "mds_inventory_3d"
 
-signal new_item_in_inventory(new_item: MdsItem3D)
+signal new_item_in_inventory(new_item: Item3D)
 signal item_dropped
 
 @export var parent: Node3D
@@ -10,10 +10,10 @@ signal item_dropped
 	set(new_value):
 		drop_target = new_value
 		update_configuration_warnings()
-@export var spawner: MdsNode3DSpawner
-@export var world_item_spawner: MdsNode3DSpawner
+@export var spawner: Node3DSpawner
+@export var world_item_spawner: Node3DSpawner
 @export var max_size: int = 1
-var items: Dictionary[String, MdsItem3D]
+var items: Dictionary[String, Item3D]
 var selected_item: Node3D
 
 func _get_configuration_warnings() -> PackedStringArray:
@@ -34,7 +34,7 @@ func _input(event: InputEvent) -> void:
 	if !is_instance_valid(selected_item):
 		return
 	
-	var item: MdsItem3D = selected_item.get_meta(MdsItem3D.META)
+	var item: Item3D = selected_item.get_meta(Item3D.META)
 	if event.is_action_pressed("use") and item.item_resource.usage:
 		item.used.emit(item, self)
 		item.item_resource.usage.use(item)
@@ -42,7 +42,7 @@ func _input(event: InputEvent) -> void:
 func size() -> int:
 	return get_child_count()
 
-func add_item(item_resource: MdsItemResource) -> void:
+func add_item(item_resource: ItemResource) -> void:
 	var item_scene: PackedScene = load(item_resource.item_scene)
 	var item_node: Node = item_scene.instantiate()
 	add_child(item_node)
@@ -52,11 +52,11 @@ func pick_item(node: Node3D) -> void:
 		push_warning("Can't pick item, inventory is full")
 		return
 	
-	if !node.has_meta(MdsItem3D.META):
+	if !node.has_meta(Item3D.META):
 		push_error("Picked item should have a meta `mds_item_3d`")
 		return
 
-	var item: MdsItem3D = node.get_meta(MdsItem3D.META)
+	var item: Item3D = node.get_meta(Item3D.META)
 	item.item_timestamp = Time.get_unix_time_from_system()
 	item.inventory = self
 	node.position = Vector3.ZERO
@@ -68,7 +68,7 @@ func drop_item() -> void:
 	if selected_item == null || !is_instance_valid(selected_item):
 		return
 	
-	var item: MdsItem3D = selected_item.get_meta(MdsItem3D.META)
+	var item: Item3D = selected_item.get_meta(Item3D.META)
 	if world_item_spawner and world_item_spawner.get_multiplayer_authority() != get_multiplayer_authority():
 		world_item_spawner.remote_spawn.rpc({
 			"resource_path": selected_item.scene_file_path,
@@ -92,7 +92,7 @@ func drop_item() -> void:
 				"item_timestamp": Time.get_unix_time_from_system(),
 			}
 		})
-		var new_item: MdsItem3D = new_node.get_meta(MdsItem3D.META)
+		var new_item: Item3D = new_node.get_meta(Item3D.META)
 		new_item.dropped.emit()
 		selected_item.queue_free()
 	else:
@@ -101,11 +101,11 @@ func drop_item() -> void:
 	item_dropped.emit()
 	selected_item = null
 
-func register_item(item: MdsItem3D):
+func register_item(item: Item3D):
 	items[item.item_id] = item
 
 func _on_child_entered_tree(node: Node3D) -> void:
-	if node.has_meta(MdsItem3D.META):
-		var new_item: MdsItem3D = node.get_meta(MdsItem3D.META)
+	if node.has_meta(Item3D.META):
+		var new_item: Item3D = node.get_meta(Item3D.META)
 		items[new_item.item_resource.item_id] = new_item
 		selected_item = new_item

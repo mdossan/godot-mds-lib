@@ -1,4 +1,4 @@
-class_name MdsInteractCustom extends MdsInteraction
+class_name InteractionCustom extends Interaction
 
 signal interacting(actor: Node)
 

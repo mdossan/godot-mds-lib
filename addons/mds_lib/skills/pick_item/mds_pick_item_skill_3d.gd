@@ -1,7 +1,7 @@
 @tool
-class_name MdsPickItemSkill3D extends Area3D
+class_name PickItemSkill3D extends Area3D
 
-signal picked(item: MdsItem3D)
+signal picked(item: Item3D)
 
 @export var disabled: bool = false
 @export var parent: Node3D:
@@ -22,7 +22,7 @@ func _get_configuration_warnings():
 		warnings.push_back("'parent' must be defined")
 	return warnings
 
-var pickable_items: Dictionary[String, MdsPickTarget3D] = {}
+var pickable_items: Dictionary[String, PickTarget3D] = {}
 
 func _ready():
 	if Engine.is_editor_hint():
@@ -55,10 +55,10 @@ func _physics_process(delta: float) -> void:
 	
 	if should_pick:
 		should_pick = false
-		var pickables: Array[MdsPickTarget3D] = []
+		var pickables: Array[PickTarget3D] = []
 		pickables.assign(pickable_items.values())
 		for pick_target in pickables:
-			var item: MdsItem3D = pick_target.parent
+			var item: Item3D = pick_target.parent
 			item.picked.emit()
 			picked.emit(item)
 
@@ -66,7 +66,7 @@ func _on_area_entered(area: Area3D) -> void:
 	if multiplayer.get_unique_id() != get_multiplayer_authority():
 		return
 	
-	if area is MdsPickTarget3D:
+	if area is PickTarget3D:
 		var key = area.parent.get_path().get_concatenated_names()
 		pickable_items[key] = area
 
@@ -74,7 +74,7 @@ func _on_area_exited(area: Area3D) -> void:
 	if multiplayer.get_unique_id() != get_multiplayer_authority():
 		return
 	
-	if area is MdsPickTarget3D:
+	if area is PickTarget3D:
 		var key = area.parent.get_path().get_concatenated_names()
 		if pickable_items.has(key):
 			pickable_items.erase(key)

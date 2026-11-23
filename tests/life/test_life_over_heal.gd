@@ -1,6 +1,6 @@
 class_name TestLifeOverHeal extends MdsTestScene
 
-@onready var mds_life: MdsLife = %Life
+@onready var mds_life: Life = %Life
 
 var heal_received_emitted: bool = false
 
