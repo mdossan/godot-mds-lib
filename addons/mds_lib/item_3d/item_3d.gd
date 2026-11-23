@@ -1,6 +1,6 @@
 class_name Item3D extends Node3D
 
-static var META = "mds_item_3d"
+const META = "mds_item_3d"
 
 signal picked()
 signal dropped()

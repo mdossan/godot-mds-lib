@@ -1,6 +1,6 @@
 class_name Jump3D extends Node3D
 
-static var META: String = "mds_jump_3d"
+const META: String = "mds_jump_3d"
 
 signal jump_started
 signal jump_ended

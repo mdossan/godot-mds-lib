@@ -1,6 +1,6 @@
 class_name Inventory3D extends Node3D
 
-static var META: String = "mds_inventory_3d"
+const META: String = "mds_inventory_3d"
 
 signal new_item_in_inventory(new_item: Item3D)
 signal item_dropped

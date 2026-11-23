@@ -1,6 +1,6 @@
 class_name Interactor3D extends Area3D
 
-static var META: String = "mds_interactor_3d"
+const META: String = "mds_interactor_3d"
 
 signal interacted(interactable: Interactable3D)
 
