@@ -1,28 +1,33 @@
 class_name CameraControl3D extends Node3D
 
-static var META: String = "mds_camera_control_3d"
+static var META: String = "camera_control_3d"
 
 @export var parent: Node3D
-@export var node_horizontal: Node3D
-@export var node_vertical: Node3D
-@export var sensitivity: float = 0.5
-@export var disabled: bool = false
+@export var horizontal_rotation_target: Node3D
+@export var vertical_rotation_target: Node3D
+@export var camera_sensitivity: float = 0.5
 
 var current_rot = Vector2.ZERO
-var camera_initial_position: Vector3
 
 func _ready() -> void:
 	parent.set_meta(META, self)
 
 func _input(event: InputEvent) -> void:
-	if disabled:
-		return
-
 	if event is InputEventMouseMotion:
-		current_rot.x = (current_rot.x - event.relative.x)
-		current_rot.y = clamp(current_rot.y - event.relative.y, -30, 30)
+		current_rot.x = current_rot.x - event.relative.x
+		current_rot.y = current_rot.y - event.relative.y
 
 func _process(delta: float) -> void:
-	node_vertical.rotation.x += deg_to_rad(current_rot.y) * sensitivity
-	node_horizontal.rotation.y += deg_to_rad(current_rot.x) * sensitivity
-	current_rot = Vector2.ZERO
+	apply_camera_rotation()
+
+func apply_camera_rotation() -> void:
+	apply_horizontal_rotation()
+	apply_vertical_rotation()
+
+func apply_vertical_rotation() -> void:
+	vertical_rotation_target.rotation.x += deg_to_rad(current_rot.y) * camera_sensitivity
+	current_rot.y = 0
+
+func apply_horizontal_rotation() -> void:
+	horizontal_rotation_target.rotation.y += deg_to_rad(current_rot.x) * camera_sensitivity
+	current_rot.x = 0

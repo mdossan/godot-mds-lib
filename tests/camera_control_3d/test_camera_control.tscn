@@ -35,11 +35,10 @@ shadow_enabled = true
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1397758676]
 
-[node name="CameraControl" parent="CharacterBody3D" unique_id=82876333 node_paths=PackedStringArray("parent", "node_horizontal", "node_vertical", "camera_3d") instance=ExtResource("2_mgw6s")]
+[node name="CameraControl" parent="CharacterBody3D" unique_id=82876333 node_paths=PackedStringArray("parent", "horizontal_rotation_target", "vertical_rotation_target") instance=ExtResource("2_mgw6s")]
 parent = NodePath("..")
-node_horizontal = NodePath("../CameraMount")
-node_vertical = NodePath("../CameraMount")
-camera_3d = NodePath("../CameraMount/Camera3D")
+horizontal_rotation_target = NodePath("..")
+vertical_rotation_target = NodePath("../CameraMount")
 
 [node name="CameraMount" type="Node3D" parent="CharacterBody3D" unique_id=365042384]
 
