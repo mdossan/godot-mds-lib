@@ -1,16 +1,10 @@
 class_name CameraControl3D extends Node3D
 
-static var META: String = "camera_control_3d"
-
-@export var parent: Node3D
 @export var horizontal_rotation_target: Node3D
 @export var vertical_rotation_target: Node3D
 @export var camera_sensitivity: float = 0.5
 
 var current_rot = Vector2.ZERO
-
-func _ready() -> void:
-	parent.set_meta(META, self)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
