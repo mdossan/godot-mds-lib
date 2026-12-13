@@ -20,6 +20,10 @@ run/main_scene="uid://00tnqbifdawx"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://cuqtsup3i0fm5"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/mds_test/plugin.cfg")
+
 [file_customization]
 
 folder_colors={}
