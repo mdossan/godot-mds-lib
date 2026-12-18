@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b2sc146bvpjnm"]
+
+[ext_resource type="Script" uid="uid://bjy7h50pcen50" path="res://sandboxes/torch_light_3d.gd" id="1_dbkk8"]
+[ext_resource type="PackedScene" uid="uid://clvw56c7eb8y0" path="res://addons/mds_lib/item_3d/item_3d.tscn" id="2_dbkk8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ll8lw"]
+size = Vector3(0.1, 0.1, 0.6)
+
+[node name="TorchLight3d" type="Node3D" unique_id=1202453747]
+script = ExtResource("1_dbkk8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1063225880]
+mesh = SubResource("BoxMesh_ll8lw")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1523546173]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.30730903)
+light_color = Color(0.99999994, 0.90261924, 0.6204462, 1)
+light_energy = 4.0
+spot_range = 80.0
+spot_attenuation = 0.0
+spot_angle = 20.0
+spot_angle_attenuation = 0.13869628
+
+[node name="Item3D" parent="." unique_id=1657311738 node_paths=PackedStringArray("parent") instance=ExtResource("2_dbkk8")]
+parent = NodePath("..")
+
+[connection signal="item_used" from="Item3D" to="." method="_on_item_3d_item_used"]
