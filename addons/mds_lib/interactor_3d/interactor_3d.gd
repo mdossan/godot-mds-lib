@@ -20,9 +20,6 @@ func _input(event: InputEvent) -> void:
 		should_interact = true
 
 func _physics_process(delta: float) -> void:
-	if multiplayer.get_unique_id() != get_multiplayer_authority():
-		return
-	
 	if should_interact:
 		should_interact = false
 		# TODO: Only one ?
