@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://vdi1onihikm6"]
+
+[ext_resource type="PackedScene" uid="uid://geeddx1ugttx" path="res://addons/mds_test/test_scene/test_scene.tscn" id="1_2acrk"]
+[ext_resource type="Script" uid="uid://b02awx7lsk6tp" path="res://tests/inventory_3d/test_empty_inventory_3d.gd" id="2_xsbu0"]
+[ext_resource type="PackedScene" uid="uid://dd0bh8u8kch63" path="res://addons/mds_lib/inventory_3d/inventory_3d.tscn" id="3_imyvf"]
+
+[node name="TestEmptyInventory3D" unique_id=2082957231 instance=ExtResource("1_2acrk")]
+script = ExtResource("2_xsbu0")
+
+[node name="Parent" type="Node3D" parent="." index="0" unique_id=1071678189]
+
+[node name="Inventory3D" parent="Parent" index="0" unique_id=1167311361 node_paths=PackedStringArray("parent") instance=ExtResource("3_imyvf")]
+unique_name_in_owner = true
+parent = NodePath("..")
+
+[editable path="Parent/Inventory3D"]
