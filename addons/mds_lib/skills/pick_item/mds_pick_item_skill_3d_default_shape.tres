@@ -1,5 +1,0 @@
-[gd_resource type="SphereShape3D" format=3 uid="uid://pyk38a7fymm1"]
-
-[resource]
-resource_local_to_scene = true
-radius = 3.0
