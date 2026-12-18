@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dym3jretacres"]
+
+[ext_resource type="PackedScene" uid="uid://cshbyiyy1bjh" path="res://addons/mds_lib/jump_3d/jump_3d.tscn" id="1_n15si"]
+[ext_resource type="PackedScene" uid="uid://iogt3j27eyfc" path="res://addons/mds_lib/movement_3d/movement_3d.tscn" id="2_0xd1j"]
+[ext_resource type="PackedScene" uid="uid://c2234t62dmne2" path="res://addons/mds_lib/camera_control_3d/camera_control_3d.tscn" id="4_bvuud"]
+[ext_resource type="PackedScene" uid="uid://bml6cq4pw8cri" path="res://addons/mds_lib/gravity_3d/gravity_3d.tscn" id="4_dtxk5"]
+[ext_resource type="PackedScene" uid="uid://cfbylf2odnixh" path="res://addons/mds_lib/interactor_3d/interactor_3d.tscn" id="5_dtxk5"]
+[ext_resource type="PackedScene" uid="uid://dd0bh8u8kch63" path="res://addons/mds_lib/inventory_3d/inventory_3d.tscn" id="6_woxbm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c0rew"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kfal5"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1244426181]
+
+[node name="Jump3D" parent="." unique_id=455328140 node_paths=PackedStringArray("target_character_body_3d") instance=ExtResource("1_n15si")]
+target_character_body_3d = NodePath("..")
+jump_force = 800.0
+
+[node name="Movement3D" parent="." unique_id=266879850 node_paths=PackedStringArray("parent") instance=ExtResource("2_0xd1j")]
+parent = NodePath("..")
+
+[node name="CameraControl3D" parent="." unique_id=82876333 node_paths=PackedStringArray("horizontal_rotation_target", "vertical_rotation_target") instance=ExtResource("4_bvuud")]
+horizontal_rotation_target = NodePath("..")
+vertical_rotation_target = NodePath("../CameraPivot")
+max_vertical_rotation = 20.0
+
+[node name="Gravity3D" parent="." unique_id=1991115360 node_paths=PackedStringArray("character_body_3d") instance=ExtResource("4_dtxk5")]
+character_body_3d = NodePath("..")
+
+[node name="Interactor3D" parent="." unique_id=1098895208 node_paths=PackedStringArray("parent") instance=ExtResource("5_dtxk5")]
+parent = NodePath("..")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1162652815]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1866897567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5617094, 0.8203216, 3.2116299)
+
+[node name="Inventory3D" parent="CameraPivot" unique_id=1167311361 node_paths=PackedStringArray("parent") instance=ExtResource("6_woxbm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5726354, 0, 0)
+parent = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=107028190]
+shape = SubResource("CapsuleShape3D_c0rew")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1371425320]
+mesh = SubResource("CapsuleMesh_kfal5")
