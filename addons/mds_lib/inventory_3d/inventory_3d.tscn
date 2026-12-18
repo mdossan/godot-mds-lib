@@ -5,4 +5,10 @@
 [node name="Inventory3D" type="Node3D" unique_id=1167311361]
 script = ExtResource("1_sw85r")
 
-[connection signal="child_entered_tree" from="." to="." method="_on_child_entered_tree"]
+[node name="ActiveItems" type="Node3D" parent="." unique_id=599253510]
+unique_name_in_owner = true
+
+[node name="StoredItems" type="Node3D" parent="." unique_id=409788660]
+unique_name_in_owner = true
+
+[connection signal="child_entered_tree" from="StoredItems" to="." method="_on_stored_items_child_entered_tree"]
