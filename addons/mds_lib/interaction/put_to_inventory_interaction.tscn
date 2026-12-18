@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://duwsqo58bl85q"]
+
+[ext_resource type="Script" uid="uid://gdm4rir15cuy" path="res://addons/mds_lib/interaction/put_to_inventory_interaction.gd" id="1_ar8mc"]
+
+[node name="PutToInventoryInteraction" type="Node" unique_id=555708251]
+script = ExtResource("1_ar8mc")
