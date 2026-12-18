@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://clm0weaqrxed0" path="res://tests/interact/test_single_custom_interaction.gd" id="2_vxygy"]
 [ext_resource type="PackedScene" uid="uid://cfbylf2odnixh" path="res://addons/mds_lib/interactor_3d/interactor_3d.tscn" id="3_rpwpk"]
 [ext_resource type="PackedScene" uid="uid://bfn6g1sswxi2o" path="res://addons/mds_lib/interactable_3d/interactable_3d.tscn" id="4_ccv4a"]
-[ext_resource type="PackedScene" uid="uid://brwparhia4xsi" path="res://addons/mds_lib/interaction/mds_interaction_custom.tscn" id="5_7qqof"]
+[ext_resource type="PackedScene" uid="uid://brwparhia4xsi" path="res://addons/mds_lib/interaction/interaction_custom.tscn" id="5_7qqof"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_duo0c"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
