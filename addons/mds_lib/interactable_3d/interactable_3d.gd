@@ -4,7 +4,6 @@ static var META: String = "mds_interactable_3d"
 
 @export var parent: Node3D
 @export var shape: Shape3D = preload("res://addons/mds_lib/interactable_3d/interactable_3d_default_shape.tres")
-@export var disabled: bool = false
 
 @onready var collision_shape_3d: CollisionShape3D = %Shape
 @onready var interact_menu: CanvasLayer = %InteractMenu
@@ -38,9 +37,6 @@ func _ready():
 	interact_menu.visible = false
 
 func interact(actor: Node):
-	if disabled:
-		return
-
 	if interactions.is_empty():
 		push_warning("No interaction")
 		return
