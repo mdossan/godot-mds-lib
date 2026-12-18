@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://clvw56c7eb8y0"]
 
 [ext_resource type="Script" uid="uid://bfr5dkq083k02" path="res://addons/mds_lib/item_3d/item_3d.gd" id="1_npwxx"]
-[ext_resource type="PackedScene" uid="uid://bpmqb23gadpum" path="res://addons/mds_lib/skills/pick_item/mds_pick_target_3d.tscn" id="2_gfhe8"]
+[ext_resource type="PackedScene" uid="uid://bfn6g1sswxi2o" path="res://addons/mds_lib/interactable_3d/interactable_3d.tscn" id="3_juh6k"]
+[ext_resource type="PackedScene" uid="uid://duwsqo58bl85q" path="res://addons/mds_lib/interaction/put_to_inventory_interaction.tscn" id="3_m4vhd"]
 
 [node name="Item3D" type="Node3D" unique_id=1657311738]
 script = ExtResource("1_npwxx")
 
-[node name="MdsPickTarget3D" parent="." unique_id=1990829581 node_paths=PackedStringArray("parent") instance=ExtResource("2_gfhe8")]
-unique_name_in_owner = true
+[node name="Interactable3D" parent="." unique_id=1823960004 node_paths=PackedStringArray("parent") instance=ExtResource("3_juh6k")]
 parent = NodePath("..")
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=108593058]
-unique_name_in_owner = true
+[node name="PutToInventoryInteraction" parent="Interactable3D" unique_id=555708251 node_paths=PackedStringArray("item_3d") instance=ExtResource("3_m4vhd")]
+item_3d = NodePath("../..")
