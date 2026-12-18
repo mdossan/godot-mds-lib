@@ -24,9 +24,6 @@ func _ready() -> void:
 	target_character_body_3d.set_meta(META, self)
 
 func _input(event: InputEvent) -> void:
-	if not is_multiplayer_authority():
-		return
-	
 	if event.is_action_pressed(jump_action):
 		jumping = true
 		jump_started.emit()
