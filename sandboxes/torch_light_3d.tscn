@@ -6,7 +6,7 @@
 [sub_resource type="BoxMesh" id="BoxMesh_ll8lw"]
 size = Vector3(0.1, 0.1, 0.6)
 
-[node name="TorchLight3d" type="Node3D" unique_id=1202453747]
+[node name="TorchLight3D" type="Node3D" unique_id=1202453747]
 script = ExtResource("1_dbkk8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1063225880]
