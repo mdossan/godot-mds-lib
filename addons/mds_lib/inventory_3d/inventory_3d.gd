@@ -13,6 +13,7 @@ signal new_item_selected(item_owner: Node3D)
 
 @onready var active_items: Node3D = %ActiveItems
 @onready var stored_items: Node3D = %StoredItems
+@onready var inventory_ui: InventoryUI = %InventoryUI
 
 var world_items: Node3D = null
 
@@ -20,10 +21,14 @@ func _ready() -> void:
 	parent.set_meta(META, self)
 	for i in range(max_stored_items):
 		inventory_slots.push_back(null)
+		inventory_ui.add_inventory_slot()
+	inventory_ui.select_slot(selected_item_slot)
+	
 	for child in active_items.get_children():
 		assign_item_to_empty_slot(child)
 		tweak_item_data_after_storage(child)
 		disable_pickable_state(child)
+	
 	for child in stored_items.get_children():
 		assign_item_to_empty_slot(child)
 		disable_pickable_state(child)
@@ -53,9 +58,15 @@ func store_item(item_owner: Node3D) -> void:
 	tweak_item_data_after_storage(item_owner)
 
 func assign_item_to_empty_slot(item_owner: Node3D) -> bool:
+	if inventory_slots[selected_item_slot] == null:
+		inventory_slots[selected_item_slot] = item_owner
+		inventory_ui.load_item_icon_in_slot(selected_item_slot, Item3D.from(item_owner).item_icon_texture)
+		return true
+	
 	for index in inventory_slots.size():
 		if inventory_slots[index] == null:
 			inventory_slots[index] = item_owner
+			inventory_ui.load_item_icon_in_slot(index, Item3D.from(item_owner).item_icon_texture)
 			return true
 	return false
 
@@ -74,6 +85,7 @@ func select_next_item() -> void:
 	increment_selected_item_slot()
 	move_active_items_to_stored()
 	move_select_item_index_to_active()
+	inventory_ui.select_slot(selected_item_slot)
 
 func drop() -> void:
 	if not is_instance_valid(world_items):
@@ -83,6 +95,7 @@ func drop() -> void:
 	if not is_instance_valid(current_item_owner):
 		return
 	inventory_slots[selected_item_slot] = null
+	inventory_ui.remove_icon_from_slot(selected_item_slot)
 	current_item_owner.reparent(world_items)
 	enable_pickable_state(current_item_owner)
 	disable_usable(current_item_owner)

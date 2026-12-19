@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dd0bh8u8kch63"]
 
 [ext_resource type="Script" uid="uid://dtb1mc7vlphi6" path="res://addons/mds_lib/inventory_3d/inventory_3d.gd" id="1_sw85r"]
+[ext_resource type="PackedScene" uid="uid://cem77m3e4wmrc" path="res://addons/mds_lib/inventory_ui/inventory_ui.tscn" id="2_ws8j8"]
 
 [node name="Inventory3D" type="Node3D" unique_id=1167311361]
 script = ExtResource("1_sw85r")
@@ -11,6 +12,9 @@ unique_name_in_owner = true
 [node name="StoredItems" type="Node3D" parent="." unique_id=409788660]
 unique_name_in_owner = true
 visible = false
+
+[node name="InventoryUI" parent="." unique_id=1157627960 instance=ExtResource("2_ws8j8")]
+unique_name_in_owner = true
 
 [connection signal="child_entered_tree" from="ActiveItems" to="." method="_on_active_items_child_entered_tree"]
 [connection signal="child_entered_tree" from="StoredItems" to="." method="_on_stored_items_child_entered_tree"]
