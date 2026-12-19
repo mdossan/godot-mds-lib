@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dyph7fk4mnjk6"]
+
+[ext_resource type="Script" uid="uid://cl0vgf2ajxx6" path="res://addons/mds_lib/inventory_ui/inventory_slot.gd" id="1_te4jw"]
+
+[node name="InventorySlot" type="PanelContainer" unique_id=1948405461 groups=["inventory_slot"]]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+script = ExtResource("1_te4jw")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=942807428]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="MarginContainer" unique_id=1689760977]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
