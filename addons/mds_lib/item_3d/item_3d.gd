@@ -15,6 +15,7 @@ signal item_used()
 @export var parent: Node3D
 @export var is_pickable: bool = true
 @export var is_usable: bool = false
+@export var item_icon_texture: Texture2D = preload("res://addons/mds_lib/item_3d/missing-item-icon.png")
 
 func _input(event: InputEvent) -> void:
 	if not is_usable:
