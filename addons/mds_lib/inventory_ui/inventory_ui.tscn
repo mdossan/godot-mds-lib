@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cem77m3e4wmrc"]
+
+[ext_resource type="Script" uid="uid://bwbv3m4dt4let" path="res://addons/mds_lib/inventory_ui/inventory_ui.gd" id="1_fkrl2"]
+
+[node name="InventoryUI" type="CanvasLayer" unique_id=1157627960]
+script = ExtResource("1_fkrl2")
+
+[node name="MainInventoryContainer" type="PanelContainer" parent="." unique_id=32263882]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+
+[node name="MainInventoryPadding" type="MarginContainer" parent="MainInventoryContainer" unique_id=647339513]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="InventorySlots" type="HBoxContainer" parent="MainInventoryContainer/MainInventoryPadding" unique_id=1617805384]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
