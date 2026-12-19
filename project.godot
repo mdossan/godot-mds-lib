@@ -28,6 +28,10 @@ enabled=PackedStringArray("res://addons/mds_test/plugin.cfg")
 
 folder_colors={}
 
+[global_group]
+
+world_items=""
+
 [input]
 
 left={
