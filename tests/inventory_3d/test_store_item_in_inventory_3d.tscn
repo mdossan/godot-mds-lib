@@ -21,6 +21,7 @@ parent = NodePath("..")
 parent = NodePath("..")
 
 [node name="Cube" type="Node3D" parent="." index="1" unique_id=1421752218]
+unique_name_in_owner = true
 
 [node name="Item3D" parent="Cube" index="0" unique_id=1657311738 node_paths=PackedStringArray("parent") instance=ExtResource("4_x7ge5")]
 parent = NodePath("..")
