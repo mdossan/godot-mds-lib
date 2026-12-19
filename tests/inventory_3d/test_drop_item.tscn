@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bwi27jtmhp3up"]
+
+[ext_resource type="PackedScene" uid="uid://geeddx1ugttx" path="res://addons/mds_test/test_scene/test_scene.tscn" id="1_67o7j"]
+[ext_resource type="Script" uid="uid://dxrtikyqfeoea" path="res://tests/inventory_3d/test_drop_item.gd" id="2_6ck88"]
+[ext_resource type="PackedScene" uid="uid://dd0bh8u8kch63" path="res://addons/mds_lib/inventory_3d/inventory_3d.tscn" id="3_03hds"]
+[ext_resource type="PackedScene" uid="uid://b2sc146bvpjnm" path="res://sandboxes/torch_light_3d.tscn" id="4_x03xb"]
+[ext_resource type="PackedScene" uid="uid://cfbylf2odnixh" path="res://addons/mds_lib/interactor_3d/interactor_3d.tscn" id="6_yqdru"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d6sjn"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_o0d0k"]
+sky_material = SubResource("ProceduralSkyMaterial_d6sjn")
+
+[sub_resource type="Environment" id="Environment_v5t2m"]
+background_mode = 2
+sky = SubResource("Sky_o0d0k")
+tonemap_mode = 2
+
+[node name="TestDropItem" unique_id=2082957231 instance=ExtResource("1_67o7j")]
+script = ExtResource("2_6ck88")
+
+[node name="World" type="Node3D" parent="." index="0" unique_id=690968954]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" index="0" unique_id=1285651090]
+environment = SubResource("Environment_v5t2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" index="1" unique_id=582508729]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="World" index="2" unique_id=1882121809]
+transform = Transform3D(0.86750436, 0, 0.4974296, 0, 1, 0, -0.4974296, 0, 0.86750436, 0.9666586, 0, 0.9309908)
+
+[node name="Player" type="Node3D" parent="World" index="3" unique_id=1071678189]
+
+[node name="Inventory3D" parent="World/Player" index="0" unique_id=1167311361 node_paths=PackedStringArray("parent") instance=ExtResource("3_03hds")]
+unique_name_in_owner = true
+parent = NodePath("..")
+
+[node name="TorchLight3D" parent="World/Player/Inventory3D/ActiveItems" parent_id_path=PackedInt32Array(1167311361, 599253510) index="0" unique_id=1202453747 instance=ExtResource("4_x03xb")]
+unique_name_in_owner = true
+
+[node name="Interactor3D" parent="World/Player" index="1" unique_id=1098895208 node_paths=PackedStringArray("parent") instance=ExtResource("6_yqdru")]
+parent = NodePath("..")
+
+[node name="WorldItems" type="Node3D" parent="World" index="4" unique_id=166164220 groups=["world_items"]]
+unique_name_in_owner = true
+
+[editable path="World/Player/Inventory3D"]
