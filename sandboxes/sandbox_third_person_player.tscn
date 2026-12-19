@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dym3jretacres" path="res://sandboxes/simple_player_3d.tscn" id="1_0hj14"]
 [ext_resource type="PackedScene" uid="uid://b2sc146bvpjnm" path="res://sandboxes/torch_light_3d.tscn" id="3_uqocf"]
+[ext_resource type="PackedScene" uid="uid://ct3eowd8pm2v3" path="res://sandboxes/key.tscn" id="4_bw2xn"]
 [ext_resource type="PackedScene" uid="uid://dwx6u30fv4jq3" path="res://addons/mds_lib/mouse_capture/mouse_capture.tscn" id="6_gl3vl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_27qor"]
@@ -40,12 +41,20 @@ light_color = Color(0.13767624, 1.21289495e-05, 0.79304993, 1)
 light_energy = 0.1
 shadow_enabled = true
 
-[node name="SimplePlayer3D" parent="." unique_id=1244426181 instance=ExtResource("1_0hj14")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1684321229]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World" unique_id=1684321229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.298, 0.5, -9.851)
 mesh = SubResource("BoxMesh_347tg")
+skeleton = NodePath("../..")
 
-[node name="TorchLight3d" parent="." unique_id=1202453747 instance=ExtResource("3_uqocf")]
+[node name="Players" type="Node3D" parent="World" unique_id=2036357205]
+
+[node name="SimplePlayer3D" parent="World/Players" unique_id=1244426181 instance=ExtResource("1_0hj14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="WorldItems" type="Node3D" parent="World" unique_id=899949824 groups=["world_items"]]
+
+[node name="TorchLight3d" parent="World/WorldItems" unique_id=1202453747 instance=ExtResource("3_uqocf")]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -7.193883, 1.0726562, -9.77714)
+
+[node name="Key" parent="World/WorldItems" unique_id=439195337 instance=ExtResource("4_bw2xn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.129597, 0.15, -19.902863)
