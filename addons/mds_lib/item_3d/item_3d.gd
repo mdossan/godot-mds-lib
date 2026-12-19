@@ -1,10 +1,19 @@
 class_name Item3D extends Node3D
 
+const META = "item_3d"
+
+static func from(node: Node3D) -> Item3D:
+	if not node.has_meta(META):
+		push_error("Node %s does not have a meta %s" % [node, META])
+	return node.get_meta(META)
+
+static func check(node: Node3D) -> bool:
+	return node.has_meta(META)
+
 signal item_used()
 
-const META = "mds_item_3d"
-
 @export var parent: Node3D
+@export var is_pickable: bool = true
 @export var is_usable: bool = false
 
 func _input(event: InputEvent) -> void:
