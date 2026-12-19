@@ -11,7 +11,6 @@ func _enter_tree() -> void:
 func _custom_spawn(item_id: String):
 	var item: Item3D = item_scene.instantiate()
 	item.set_multiplayer_authority(get_multiplayer_authority())
-	item.item_resource = items.data.get(item_id)
 	var spawn_node: Node3D = get_node(spawn_path)
 	item.position = Vector3.ZERO
 	return item
