@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dmsjft3xavsk7"]
+
+[ext_resource type="PackedScene" uid="uid://geeddx1ugttx" path="res://addons/mds_test/test_scene/test_scene.tscn" id="1_5bps8"]
+[ext_resource type="Script" uid="uid://cfotmmxjs0xmo" path="res://tests/inventory_3d/test_store_in_selected_slot.gd" id="2_5bps8"]
+[ext_resource type="PackedScene" uid="uid://dd0bh8u8kch63" path="res://addons/mds_lib/inventory_3d/inventory_3d.tscn" id="3_d6kvg"]
+[ext_resource type="PackedScene" uid="uid://cfbylf2odnixh" path="res://addons/mds_lib/interactor_3d/interactor_3d.tscn" id="4_qjax0"]
+[ext_resource type="PackedScene" uid="uid://clvw56c7eb8y0" path="res://addons/mds_lib/item_3d/item_3d.tscn" id="5_tjsu1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x7ge5"]
+
+[node name="TestStoreInSelectedSlot" unique_id=2082957231 instance=ExtResource("1_5bps8")]
+script = ExtResource("2_5bps8")
+
+[node name="Player" type="Node3D" parent="." index="0" unique_id=1071678189]
+
+[node name="Inventory3D" parent="Player" index="0" unique_id=1167311361 node_paths=PackedStringArray("parent") instance=ExtResource("3_d6kvg")]
+unique_name_in_owner = true
+parent = NodePath("..")
+selected_item_slot = 1
+
+[node name="Interactor3D" parent="Player" index="1" unique_id=1098895208 node_paths=PackedStringArray("parent") instance=ExtResource("4_qjax0")]
+parent = NodePath("..")
+
+[node name="Cube" type="Node3D" parent="." index="1" unique_id=1421752218]
+unique_name_in_owner = true
+
+[node name="Item3D" parent="Cube" index="0" unique_id=1657311738 node_paths=PackedStringArray("parent") instance=ExtResource("5_tjsu1")]
+parent = NodePath("..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube" index="1" unique_id=234748131]
+mesh = SubResource("BoxMesh_x7ge5")
+
+[editable path="Player/Inventory3D"]
