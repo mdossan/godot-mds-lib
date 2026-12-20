@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bml6cq4pw8cri" path="res://addons/mds_lib/gravity_3d/gravity_3d.tscn" id="4_dtxk5"]
 [ext_resource type="PackedScene" uid="uid://cfbylf2odnixh" path="res://addons/mds_lib/interactor_3d/interactor_3d.tscn" id="5_dtxk5"]
 [ext_resource type="PackedScene" uid="uid://dd0bh8u8kch63" path="res://addons/mds_lib/inventory_3d/inventory_3d.tscn" id="6_woxbm"]
+[ext_resource type="PackedScene" uid="uid://tlwgu4fyt8yb" path="res://addons/mds_lib/notifier_detector_3d/notifier_detector_3d.tscn" id="7_n15si"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c0rew"]
 
@@ -46,3 +47,5 @@ shape = SubResource("CapsuleShape3D_c0rew")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1371425320]
 mesh = SubResource("CapsuleMesh_kfal5")
+
+[node name="NotifierDetector3d" parent="." unique_id=286303020 instance=ExtResource("7_n15si")]
