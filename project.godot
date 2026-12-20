@@ -136,6 +136,12 @@ previous_item={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="Player"
+3d_physics/layer_17="key"
+3d_physics/layer_18="door"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
