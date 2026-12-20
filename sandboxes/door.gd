@@ -1,5 +1,7 @@
 class_name Door extends Node3D
 
+signal openned
+
 @export var is_open: bool = false: set = set_is_open
 @export var is_locked: bool = false: set = set_is_open
 
@@ -7,6 +9,7 @@ func set_is_open(new_is_open: bool) -> void:
 	is_open = new_is_open
 	if is_open:
 		rotation_degrees.y = 90
+		openned.emit()
 	else:
 		rotation_degrees.y = 0
 

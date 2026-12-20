@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dgq65ij16xmop"]
+
+[ext_resource type="PackedScene" uid="uid://geeddx1ugttx" path="res://addons/mds_test/test_scene/test_scene.tscn" id="1_y1ivx"]
+[ext_resource type="Script" uid="uid://cq5dukqqgkx1v" path="res://tests/door/test_can_open_the_door.gd" id="2_y1ivx"]
+[ext_resource type="PackedScene" uid="uid://cfbylf2odnixh" path="res://addons/mds_lib/interactor_3d/interactor_3d.tscn" id="3_ihbw7"]
+[ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://sandboxes/door.tscn" id="3_py1vc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4sbpd"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_edsfy"]
+sky_material = SubResource("ProceduralSkyMaterial_4sbpd")
+
+[sub_resource type="Environment" id="Environment_ge5gg"]
+background_mode = 2
+sky = SubResource("Sky_edsfy")
+tonemap_mode = 2
+
+[node name="TestCanOpenTheDoor" unique_id=2082957231 instance=ExtResource("1_y1ivx")]
+script = ExtResource("2_y1ivx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="0" unique_id=302867137]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="1" unique_id=175587078]
+environment = SubResource("Environment_ge5gg")
+
+[node name="Camera3D" type="Camera3D" parent="." index="2" unique_id=109800643]
+transform = Transform3D(0.93710965, 0, 0.3490351, 0, 1, 0, -0.3490351, 0, 0.93710965, 2.3927171, 1.5742469, 1.9971159)
+
+[node name="Node3D" type="Node3D" parent="." index="3" unique_id=1946098869]
+
+[node name="Interactor3D" parent="Node3D" index="0" unique_id=1098895208 node_paths=PackedStringArray("parent") instance=ExtResource("3_ihbw7")]
+parent = NodePath("..")
+
+[node name="Door" parent="." index="4" unique_id=1790294579 instance=ExtResource("3_py1vc")]
+unique_name_in_owner = true
