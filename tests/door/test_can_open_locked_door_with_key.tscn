@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dgvs7o3eba7o3"]
+
+[ext_resource type="PackedScene" uid="uid://geeddx1ugttx" path="res://addons/mds_test/test_scene/test_scene.tscn" id="1_y5d5a"]
+[ext_resource type="Script" uid="uid://cnfqjuxmnl16x" path="res://tests/door/test_can_open_locked_door_with_key.gd" id="2_y5d5a"]
+[ext_resource type="PackedScene" uid="uid://dym3jretacres" path="res://sandboxes/simple_player_3d.tscn" id="3_y5d5a"]
+[ext_resource type="PackedScene" uid="uid://ct3eowd8pm2v3" path="res://sandboxes/key.tscn" id="4_eyvpb"]
+[ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://sandboxes/door.tscn" id="4_la8o0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4sbpd"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_edsfy"]
+sky_material = SubResource("ProceduralSkyMaterial_4sbpd")
+
+[sub_resource type="Environment" id="Environment_ge5gg"]
+background_mode = 2
+sky = SubResource("Sky_edsfy")
+tonemap_mode = 2
+
+[node name="TestCanOpenLockedDoorWithKey" unique_id=2082957231 instance=ExtResource("1_y5d5a")]
+script = ExtResource("2_y5d5a")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="0" unique_id=302867137]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="1" unique_id=175587078]
+environment = SubResource("Environment_ge5gg")
+
+[node name="SimplePlayer3D" parent="." index="2" unique_id=1244426181 instance=ExtResource("3_y5d5a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8300295, 0.993233, 0.90583813)
+
+[node name="Gravity3D" parent="SimplePlayer3D" index="3" unique_id=1991115360]
+process_mode = 4
+
+[node name="Key" parent="SimplePlayer3D/CameraPivot/Inventory3D/ActiveItems" parent_id_path=PackedInt32Array(1244426181, 1167311361, 599253510) index="0" unique_id=439195337 instance=ExtResource("4_eyvpb")]
+
+[node name="Door" parent="." index="3" unique_id=1790294579 instance=ExtResource("4_la8o0")]
+unique_name_in_owner = true
+is_locked = true
+
+[editable path="SimplePlayer3D"]
+[editable path="SimplePlayer3D/CameraPivot/Inventory3D"]

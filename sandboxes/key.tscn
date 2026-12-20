@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ct3eowd8pm2v3"]
 
 [ext_resource type="PackedScene" uid="uid://clvw56c7eb8y0" path="res://addons/mds_lib/item_3d/item_3d.tscn" id="1_loycn"]
+[ext_resource type="Script" uid="uid://mnl4ho0gmx4x" path="res://sandboxes/key.gd" id="1_veqqk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_loycn"]
 albedo_color = Color(0.3583333, 1, 0.3, 1)
@@ -10,10 +11,25 @@ material = SubResource("StandardMaterial3D_loycn")
 radius = 0.05
 height = 0.3
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_veqqk"]
+radius = 2.576927
+
 [node name="Key" type="Node3D" unique_id=439195337]
+script = ExtResource("1_veqqk")
 
 [node name="Item3D" parent="." unique_id=1657311738 node_paths=PackedStringArray("parent") instance=ExtResource("1_loycn")]
 parent = NodePath("..")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=537786561]
 mesh = SubResource("CapsuleMesh_8b8w8")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1599684992]
+collision_layer = 65536
+collision_mask = 131072
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=325068041]
+shape = SubResource("SphereShape3D_veqqk")
+
+[connection signal="item_used" from="Item3D" to="." method="_on_item_used"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
