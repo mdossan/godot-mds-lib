@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://br30grcbc0e4v" path="res://sandboxes/door.gd" id="1_t33r3"]
 [ext_resource type="PackedScene" uid="uid://bfn6g1sswxi2o" path="res://addons/mds_lib/interactable_3d/interactable_3d.tscn" id="2_tht43"]
 [ext_resource type="PackedScene" uid="uid://brwparhia4xsi" path="res://addons/mds_lib/interaction/interaction_custom.tscn" id="3_5dvep"]
+[ext_resource type="PackedScene" uid="uid://b7lakk85w1i8f" path="res://addons/mds_lib/notifier_3d/notifier_3d.tscn" id="4_frujs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bryyi"]
 albedo_color = Color(0.6, 0.384, 0.16799998, 1)
@@ -32,5 +33,9 @@ shape = SubResource("BoxShape3D_t33r3")
 parent = NodePath("..")
 
 [node name="InteractionCustom" parent="Interactable3D" unique_id=1317606721 instance=ExtResource("3_5dvep")]
+
+[node name="Notifier3D" parent="." unique_id=1991637608 instance=ExtResource("4_frujs")]
+unique_name_in_owner = true
+notice = "Press E to open"
 
 [connection signal="interacting" from="Interactable3D/InteractionCustom" to="." method="_on_interaction"]
