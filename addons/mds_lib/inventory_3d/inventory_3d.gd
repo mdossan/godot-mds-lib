@@ -54,8 +54,8 @@ func store_item(item_owner: Node3D) -> void:
 		push_warning("inventory is full")
 		return
 
-	put_item_in_tree(item_owner)
 	tweak_item_data_after_storage(item_owner)
+	put_item_in_tree(item_owner)
 
 func assign_item_to_empty_slot(item_owner: Node3D) -> bool:
 	if inventory_slots[selected_item_slot] == null:
@@ -78,6 +78,7 @@ func put_item_in_tree(item_owner: Node3D) -> void:
 
 func tweak_item_data_after_storage(item_owner: Node3D) -> void:
 	item_owner.position = Vector3.ZERO
+	item_owner.rotation = Vector3.ZERO
 	var item: Item3D = Item3D.from(item_owner)
 	item.is_usable = true
 

@@ -23,6 +23,7 @@ parent = NodePath("..")
 
 [node name="Cube" type="Node3D" parent="." index="1" unique_id=1421752218]
 unique_name_in_owner = true
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, 0, 0)
 
 [node name="Item3D" parent="Cube" index="0" unique_id=1657311738 node_paths=PackedStringArray("parent") instance=ExtResource("5_tjsu1")]
 parent = NodePath("..")
