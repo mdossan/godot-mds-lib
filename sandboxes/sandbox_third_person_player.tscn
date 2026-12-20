@@ -64,3 +64,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0630018, -2.3841858e-07, -
 
 [node name="Door2" parent="." unique_id=1901584543 instance=ExtResource("5_wfa6s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2918673, -4.7683716e-07, -19.365421)
+is_locked = true
