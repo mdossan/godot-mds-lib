@@ -15,7 +15,6 @@ sky_material = SubResource("ProceduralSkyMaterial_27qor")
 
 [sub_resource type="Environment" id="Environment_xo3tf"]
 background_mode = 2
-background_energy_multiplier = 0.1
 sky = SubResource("Sky_ckcjp")
 tonemap_mode = 2
 
