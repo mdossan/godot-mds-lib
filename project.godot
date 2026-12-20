@@ -141,6 +141,8 @@ previous_item={
 3d_physics/layer_1="Player"
 3d_physics/layer_17="key"
 3d_physics/layer_18="door"
+3d_physics/layer_19="notifier"
+3d_physics/layer_20="notifier_detector"
 
 [physics]
 
