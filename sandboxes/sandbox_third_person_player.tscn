@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dym3jretacres" path="res://sandboxes/simple_player_3d.tscn" id="1_0hj14"]
 [ext_resource type="PackedScene" uid="uid://b2sc146bvpjnm" path="res://sandboxes/torch_light_3d.tscn" id="3_uqocf"]
 [ext_resource type="PackedScene" uid="uid://ct3eowd8pm2v3" path="res://sandboxes/key.tscn" id="4_bw2xn"]
+[ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://sandboxes/door.tscn" id="5_wfa6s"]
 [ext_resource type="PackedScene" uid="uid://dwx6u30fv4jq3" path="res://addons/mds_lib/mouse_capture/mouse_capture.tscn" id="6_gl3vl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_27qor"]
@@ -57,3 +58,6 @@ transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -7.193883, 1.
 
 [node name="Key" parent="World/WorldItems" unique_id=439195337 instance=ExtResource("4_bw2xn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.129597, 0.15, -19.902863)
+
+[node name="Door" parent="." unique_id=1790294579 instance=ExtResource("5_wfa6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0630018, -2.3841858e-07, -19.232635)
