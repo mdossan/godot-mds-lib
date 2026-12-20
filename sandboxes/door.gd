@@ -1,6 +1,7 @@
 class_name Door extends Node3D
 
 @export var is_open: bool = false: set = set_is_open
+@export var is_locked: bool = false: set = set_is_open
 
 func set_is_open(new_is_open: bool) -> void:
 	is_open = new_is_open
