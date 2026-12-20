@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b7lakk85w1i8f"]
+
+[ext_resource type="Script" uid="uid://ca2t8lp77twl0" path="res://addons/mds_lib/notifier_3d/notifier_3d.gd" id="1_yomno"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hajfg"]
+radius = 1.4096018
+
+[node name="Notifier3D" type="Area3D" unique_id=1991637608]
+collision_layer = 262144
+collision_mask = 524288
+script = ExtResource("1_yomno")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1651656926]
+shape = SubResource("SphereShape3D_hajfg")
+debug_color = Color(0.99, 0.957, 0, 1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
