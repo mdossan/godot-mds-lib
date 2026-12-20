@@ -12,6 +12,7 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_kfal5"]
 
 [node name="SimplePlayer3D" type="CharacterBody3D" unique_id=1244426181]
+collision_mask = 131073
 
 [node name="Jump3D" parent="." unique_id=455328140 node_paths=PackedStringArray("target_character_body_3d") instance=ExtResource("1_n15si")]
 target_character_body_3d = NodePath("..")
