@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://drtoo3begk1xd"]
 
 [ext_resource type="PackedScene" uid="uid://dym3jretacres" path="res://sandboxes/simple_player_3d.tscn" id="1_0hj14"]
-[ext_resource type="PackedScene" uid="uid://b2sc146bvpjnm" path="res://sandboxes/torch_light_3d.tscn" id="3_uqocf"]
-[ext_resource type="PackedScene" uid="uid://ct3eowd8pm2v3" path="res://sandboxes/key.tscn" id="4_bw2xn"]
-[ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://sandboxes/door.tscn" id="5_wfa6s"]
+[ext_resource type="PackedScene" uid="uid://b2sc146bvpjnm" path="res://addons/props/torch_light/torch_light_3d.tscn" id="3_uqocf"]
+[ext_resource type="PackedScene" uid="uid://ct3eowd8pm2v3" path="res://addons/props/key/key.tscn" id="4_bw2xn"]
+[ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://addons/props/door/door.tscn" id="5_wfa6s"]
 [ext_resource type="PackedScene" uid="uid://dwx6u30fv4jq3" path="res://addons/mds_lib/mouse_capture/mouse_capture.tscn" id="6_gl3vl"]
+[ext_resource type="PackedScene" uid="uid://dfmjqxjttku1j" path="res://addons/props/grenade_launcher/grenade_launcher.tscn" id="6_opgqk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_27qor"]
 sky_top_color = Color(0.038953274, 0, 0.91703445, 1)
-sky_horizon_color = Color(0.06272388, 0.14943388, 0.27965513, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Sky" id="Sky_ckcjp"]
 sky_material = SubResource("ProceduralSkyMaterial_27qor")
@@ -30,16 +32,16 @@ tonemap_mode = 2
 [node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=2022768222]
 environment = SubResource("Environment_xo3tf")
 
-[node name="Floor" type="CSGBox3D" parent="World" unique_id=673424785]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004330635, -0.50000024, 0.01838398)
-use_collision = true
-size = Vector3(1000, 1, 1000)
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=399323643]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 light_color = Color(0.13767624, 1.21289495e-05, 0.79304993, 1)
 light_energy = 0.1
 shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="World" unique_id=673424785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004330635, -0.50000024, 0.01838398)
+use_collision = true
+size = Vector3(1000, 1, 1000)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="World" unique_id=1684321229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.298, 0.5, -9.851)
@@ -58,6 +60,9 @@ transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -7.193883, 1.
 
 [node name="Key" parent="World/WorldItems" unique_id=439195337 instance=ExtResource("4_bw2xn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.129597, 0.15, -19.902863)
+
+[node name="GrenadeLauncher" parent="World/WorldItems" unique_id=880502775 instance=ExtResource("6_opgqk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0701985, 0.39715362, -14.917861)
 
 [node name="Door" parent="." unique_id=1790294579 instance=ExtResource("5_wfa6s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0630018, -2.3841858e-07, -19.232635)
