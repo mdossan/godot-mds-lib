@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dfmjqxjttku1j"]
+
+[ext_resource type="PackedScene" uid="uid://blqfmvsc5sk6w" path="res://sandboxes/grenade-launcher.blend" id="1_0cnp7"]
+[ext_resource type="Script" uid="uid://bb18fklbqi8hl" path="res://sandboxes/grenade_launcher.gd" id="1_fhkyc"]
+[ext_resource type="PackedScene" uid="uid://clvw56c7eb8y0" path="res://addons/mds_lib/item_3d/item_3d.tscn" id="2_0xf4h"]
+
+[node name="GrenadeLauncher" type="Node3D" unique_id=880502775]
+script = ExtResource("1_fhkyc")
+
+[node name="grenade-launcher" parent="." unique_id=557394021 instance=ExtResource("1_0cnp7")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.26251632, -0.84466255)
+
+[node name="Item3D" parent="." unique_id=1657311738 node_paths=PackedStringArray("parent") instance=ExtResource("2_0xf4h")]
+parent = NodePath("..")
+
+[node name="Bullets" type="Node3D" parent="." unique_id=1501599716]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24602771, -1.9968982)
+
+[connection signal="item_used" from="Item3D" to="." method="_on_item_used"]
