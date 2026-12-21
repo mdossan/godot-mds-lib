@@ -44,3 +44,6 @@ func refill() -> void:
 
 func refill_amount(amount: float) -> void:
 	stamina_quantity = min(stamina_quantity + amount, stamina_max_quantity)
+
+func has_stamina() -> bool:
+	return stamina_quantity > 0.0
