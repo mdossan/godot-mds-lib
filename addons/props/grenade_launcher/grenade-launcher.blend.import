@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://blqfmvsc5sk6w"
-path="res://.godot/imported/grenade-launcher.blend-d969995c465e56cf8b36a97fd4f3f4f8.scn"
+path="res://.godot/imported/grenade-launcher.blend-289604b829a292671be6f90ca155001a.scn"
 
 [deps]
 
-source_file="res://sandboxes/grenade-launcher.blend"
-dest_files=["res://.godot/imported/grenade-launcher.blend-d969995c465e56cf8b36a97fd4f3f4f8.scn"]
+source_file="res://addons/props/grenade_launcher/grenade-launcher.blend"
+dest_files=["res://.godot/imported/grenade-launcher.blend-289604b829a292671be6f90ca155001a.scn"]
 
 [params]
 

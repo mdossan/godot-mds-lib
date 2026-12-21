@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dfmjqxjttku1j"]
 
-[ext_resource type="PackedScene" uid="uid://blqfmvsc5sk6w" path="res://sandboxes/grenade-launcher.blend" id="1_0cnp7"]
-[ext_resource type="Script" uid="uid://bb18fklbqi8hl" path="res://sandboxes/grenade_launcher.gd" id="1_fhkyc"]
+[ext_resource type="PackedScene" uid="uid://blqfmvsc5sk6w" path="res://addons/props/grenade_launcher/grenade-launcher.blend" id="1_0cnp7"]
+[ext_resource type="Script" uid="uid://bb18fklbqi8hl" path="res://addons/props/grenade_launcher/grenade_launcher.gd" id="1_fhkyc"]
 [ext_resource type="PackedScene" uid="uid://clvw56c7eb8y0" path="res://addons/mds_lib/item_3d/item_3d.tscn" id="2_0xf4h"]
 
 [node name="GrenadeLauncher" type="Node3D" unique_id=880502775]

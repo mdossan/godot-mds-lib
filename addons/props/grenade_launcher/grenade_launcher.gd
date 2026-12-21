@@ -1,6 +1,6 @@
 class_name GrenadeLauncher extends Node3D
 
-var grenade_bullet_scene: PackedScene = preload("res://sandboxes/grenade_bullet.tscn")
+var grenade_bullet_scene: PackedScene = preload("res://addons/props/grenade_launcher/grenade_bullet.tscn")
 
 func _on_item_used() -> void:
 	var grenade_bullet: GrenadeBullet = grenade_bullet_scene.instantiate()

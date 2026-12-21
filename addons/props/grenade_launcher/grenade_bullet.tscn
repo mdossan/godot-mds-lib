@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d2xbh2yyd123y"]
 
-[ext_resource type="Script" uid="uid://c65qd0jjj78of" path="res://sandboxes/grenade_bullet.gd" id="1_1ddib"]
+[ext_resource type="Script" uid="uid://c65qd0jjj78of" path="res://addons/props/grenade_launcher/grenade_bullet.gd" id="1_1ddib"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_p7wa4"]
 
