@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2sc146bvpjnm"]
 
-[ext_resource type="Script" uid="uid://bjy7h50pcen50" path="res://sandboxes/torch_light_3d.gd" id="1_dbkk8"]
+[ext_resource type="Script" uid="uid://bjy7h50pcen50" path="res://addons/props/torch_light/torch_light_3d.gd" id="1_dbkk8"]
 [ext_resource type="PackedScene" uid="uid://clvw56c7eb8y0" path="res://addons/mds_lib/item_3d/item_3d.tscn" id="2_dbkk8"]
 [ext_resource type="Texture2D" uid="uid://cuqtsup3i0fm5" path="res://icon.png" id="3_vxx7b"]
 [ext_resource type="PackedScene" uid="uid://cmywqmh8nnotr" path="res://addons/mds_lib/stamina/stamina.tscn" id="4_a85cx"]
