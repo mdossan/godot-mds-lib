@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ct3eowd8pm2v3"]
 
 [ext_resource type="PackedScene" uid="uid://clvw56c7eb8y0" path="res://addons/mds_lib/item_3d/item_3d.tscn" id="1_loycn"]
-[ext_resource type="Script" uid="uid://mnl4ho0gmx4x" path="res://sandboxes/key.gd" id="1_veqqk"]
+[ext_resource type="Script" uid="uid://mnl4ho0gmx4x" path="res://addons/props/key/key.gd" id="1_veqqk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_loycn"]
 albedo_color = Color(0.3583333, 1, 0.3, 1)
