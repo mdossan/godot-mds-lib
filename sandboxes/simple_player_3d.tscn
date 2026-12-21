@@ -25,7 +25,8 @@ parent = NodePath("..")
 [node name="CameraControl3D" parent="." unique_id=82876333 node_paths=PackedStringArray("horizontal_rotation_target", "vertical_rotation_target") instance=ExtResource("4_bvuud")]
 horizontal_rotation_target = NodePath("..")
 vertical_rotation_target = NodePath("../CameraPivot")
-max_vertical_rotation = 20.0
+max_vertical_rotation = 40.0
+min_vertical_rotation = -90.0
 
 [node name="Gravity3D" parent="." unique_id=1991115360 node_paths=PackedStringArray("character_body_3d") instance=ExtResource("4_dtxk5")]
 character_body_3d = NodePath("..")
