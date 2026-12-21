@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://broixwbb83ltk"]
 
-[ext_resource type="Script" uid="uid://br30grcbc0e4v" path="res://sandboxes/door.gd" id="1_t33r3"]
+[ext_resource type="Script" uid="uid://br30grcbc0e4v" path="res://addons/props/door/door.gd" id="1_t33r3"]
 [ext_resource type="PackedScene" uid="uid://bfn6g1sswxi2o" path="res://addons/mds_lib/interactable_3d/interactable_3d.tscn" id="2_tht43"]
 [ext_resource type="PackedScene" uid="uid://brwparhia4xsi" path="res://addons/mds_lib/interaction/interaction_custom.tscn" id="3_5dvep"]
 [ext_resource type="PackedScene" uid="uid://b7lakk85w1i8f" path="res://addons/mds_lib/notifier_3d/notifier_3d.tscn" id="4_frujs"]

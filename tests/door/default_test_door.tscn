@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://geeddx1ugttx" path="res://addons/mds_test/test_scene/test_scene.tscn" id="1_5d4w4"]
 [ext_resource type="Script" uid="uid://gtsjr585kb41" path="res://tests/door/default_test_door.gd" id="2_m4enc"]
-[ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://sandboxes/door.tscn" id="3_4sbpd"]
+[ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://addons/props/door/door.tscn" id="3_4sbpd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4sbpd"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://geeddx1ugttx" path="res://addons/mds_test/test_scene/test_scene.tscn" id="1_y5d5a"]
 [ext_resource type="Script" uid="uid://cnfqjuxmnl16x" path="res://tests/door/test_can_open_locked_door_with_key.gd" id="2_y5d5a"]
 [ext_resource type="PackedScene" uid="uid://dym3jretacres" path="res://sandboxes/simple_player_3d.tscn" id="3_y5d5a"]
-[ext_resource type="PackedScene" uid="uid://ct3eowd8pm2v3" path="res://sandboxes/key.tscn" id="4_eyvpb"]
-[ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://sandboxes/door.tscn" id="4_la8o0"]
+[ext_resource type="PackedScene" uid="uid://ct3eowd8pm2v3" path="res://addons/props/key/key.tscn" id="4_eyvpb"]
+[ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://addons/props/door/door.tscn" id="4_la8o0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4sbpd"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
