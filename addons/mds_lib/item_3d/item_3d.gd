@@ -26,3 +26,12 @@ func _input(event: InputEvent) -> void:
 
 func _ready() -> void:
 	parent.set_meta(META, self)
+
+func _on_interaction(actor: Node) -> void:
+	if not actor.has_meta(Inventory3D.META):
+		push_error("interactor should have a inventory meta")
+	if not is_pickable:
+		return
+	is_pickable = false
+	var inventory: Inventory3D = actor.get_meta(Inventory3D.META)
+	inventory.store_item(parent)

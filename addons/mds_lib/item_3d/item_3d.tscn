@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bfr5dkq083k02" path="res://addons/mds_lib/item_3d/item_3d.gd" id="1_npwxx"]
 [ext_resource type="PackedScene" uid="uid://bfn6g1sswxi2o" path="res://addons/mds_lib/interactable_3d/interactable_3d.tscn" id="3_juh6k"]
-[ext_resource type="PackedScene" uid="uid://duwsqo58bl85q" path="res://addons/mds_lib/interaction/put_to_inventory_interaction.tscn" id="3_m4vhd"]
+[ext_resource type="PackedScene" uid="uid://brwparhia4xsi" path="res://addons/mds_lib/interaction/interaction_custom.tscn" id="4_m4vhd"]
 
 [node name="Item3D" type="Node3D" unique_id=1657311738]
 script = ExtResource("1_npwxx")
@@ -10,5 +10,6 @@ script = ExtResource("1_npwxx")
 [node name="Interactable3D" parent="." unique_id=1823960004 node_paths=PackedStringArray("parent") instance=ExtResource("3_juh6k")]
 parent = NodePath("..")
 
-[node name="PutToInventoryInteraction" parent="Interactable3D" unique_id=555708251 node_paths=PackedStringArray("item_3d") instance=ExtResource("3_m4vhd")]
-item_3d = NodePath("../..")
+[node name="InteractionCustom" parent="Interactable3D" unique_id=1317606721 instance=ExtResource("4_m4vhd")]
+
+[connection signal="interacting" from="Interactable3D/InteractionCustom" to="." method="_on_interaction"]
