@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://geeddx1ugttx" path="res://addons/mds_test/test_scene/test_scene.tscn" id="1_67o7j"]
 [ext_resource type="Script" uid="uid://dxrtikyqfeoea" path="res://tests/inventory_3d/test_drop_item.gd" id="2_6ck88"]
 [ext_resource type="PackedScene" uid="uid://dd0bh8u8kch63" path="res://addons/mds_lib/inventory_3d/inventory_3d.tscn" id="3_03hds"]
-[ext_resource type="PackedScene" uid="uid://b2sc146bvpjnm" path="res://sandboxes/torch_light_3d.tscn" id="4_x03xb"]
+[ext_resource type="PackedScene" uid="uid://b2sc146bvpjnm" path="res://addons/props/torch_light/torch_light_3d.tscn" id="4_x03xb"]
 [ext_resource type="PackedScene" uid="uid://cfbylf2odnixh" path="res://addons/mds_lib/interactor_3d/interactor_3d.tscn" id="6_yqdru"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d6sjn"]
