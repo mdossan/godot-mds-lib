@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://d2xbh2yyd123y"]
+
+[ext_resource type="Script" uid="uid://c65qd0jjj78of" path="res://sandboxes/grenade_bullet.gd" id="1_1ddib"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p7wa4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ddib"]
+albedo_color = Color(0.100800015, 0.0936, 0.18, 1)
+metallic = 1.0
+roughness = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_ll8lw"]
+material = SubResource("StandardMaterial3D_1ddib")
+
+[sub_resource type="Gradient" id="Gradient_1ddib"]
+offsets = PackedFloat32Array(0, 0.14482759, 0.50344825)
+colors = PackedColorArray(0.63, 0, 0, 1, 0.78, 0.61152, 0.14819999, 1, 0.11, 0.10061333, 0.0396, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1ddib"]
+gradient = SubResource("Gradient_1ddib")
+
+[sub_resource type="Curve" id="Curve_1ddib"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1223405), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1ddib"]
+curve = SubResource("Curve_1ddib")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1ddib"]
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_1ddib")
+color_ramp = SubResource("GradientTexture1D_1ddib")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rppgt"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_p7wa4"]
+material = SubResource("StandardMaterial3D_rppgt")
+
+[node name="GrenadeBullet" type="RigidBody3D" unique_id=1452434739]
+top_level = true
+gravity_scale = 3.0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_1ddib")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1168682492]
+unique_name_in_owner = true
+shape = SubResource("SphereShape3D_p7wa4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=604568658]
+unique_name_in_owner = true
+mesh = SubResource("SphereMesh_ll8lw")
+
+[node name="ExplosionParticles" type="GPUParticles3D" parent="." unique_id=37513729]
+unique_name_in_owner = true
+transform = Transform3D(-0.5693398, 0, 0.8221023, 0, 1, 0, -0.8221023, 0, -0.5693398, 0, 0, 0)
+emitting = false
+amount = 32
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_1ddib")
+draw_pass_1 = SubResource("SphereMesh_p7wa4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
