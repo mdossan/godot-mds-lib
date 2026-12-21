@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cvwe4mmy4hckx"]
+
+[ext_resource type="Script" uid="uid://brmvbvj8ithpw" path="res://addons/mds_lib/interaction/use_stamina_interaction.gd" id="1_ban61"]
+
+[node name="StaminaUseInteraction" type="Node" unique_id=1400676957]
+script = ExtResource("1_ban61")
