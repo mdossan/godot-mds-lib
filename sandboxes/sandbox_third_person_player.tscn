@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://drtoo3begk1xd"]
 
 [ext_resource type="PackedScene" uid="uid://dym3jretacres" path="res://sandboxes/simple_player_3d.tscn" id="1_0hj14"]
+[ext_resource type="Script" uid="uid://cppdp2t7y1hjl" path="res://sandboxes/sandbox_third_person_player.gd" id="1_opgqk"]
+[ext_resource type="PackedScene" uid="uid://gx3us16b20r" path="res://sandboxes/interior_generator.tscn" id="3_rmp11"]
 [ext_resource type="PackedScene" uid="uid://b2sc146bvpjnm" path="res://addons/props/torch_light/torch_light_3d.tscn" id="3_uqocf"]
 [ext_resource type="PackedScene" uid="uid://ct3eowd8pm2v3" path="res://addons/props/key/key.tscn" id="4_bw2xn"]
+[ext_resource type="PackedScene" uid="uid://ihue3s1jgxyf" path="res://sandboxes/interior_module_four.tscn" id="4_t2mm3"]
 [ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://addons/props/door/door.tscn" id="5_wfa6s"]
 [ext_resource type="PackedScene" uid="uid://dwx6u30fv4jq3" path="res://addons/mds_lib/mouse_capture/mouse_capture.tscn" id="6_gl3vl"]
 [ext_resource type="PackedScene" uid="uid://dfmjqxjttku1j" path="res://addons/props/grenade_launcher/grenade_launcher.tscn" id="6_opgqk"]
@@ -21,9 +24,8 @@ background_mode = 2
 sky = SubResource("Sky_ckcjp")
 tonemap_mode = 2
 
-[sub_resource type="BoxMesh" id="BoxMesh_347tg"]
-
 [node name="SandboxThirdPersonPlayer" type="Node3D" unique_id=657356223]
+script = ExtResource("1_opgqk")
 
 [node name="MouseCapture" parent="." unique_id=1489185233 instance=ExtResource("6_gl3vl")]
 
@@ -34,35 +36,38 @@ environment = SubResource("Environment_xo3tf")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=399323643]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-light_color = Color(0.13767624, 1.21289495e-05, 0.79304993, 1)
-light_energy = 0.1
 shadow_enabled = true
 
 [node name="Floor" type="CSGBox3D" parent="World" unique_id=673424785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004330635, -0.50000024, 0.01838398)
+visible = false
 use_collision = true
 size = Vector3(1000, 1, 1000)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World" unique_id=1684321229]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.298, 0.5, -9.851)
-mesh = SubResource("BoxMesh_347tg")
-skeleton = NodePath("../..")
+[node name="InteriorGenerator" parent="World" unique_id=447218049 node_paths=PackedStringArray("initial_module") instance=ExtResource("3_rmp11")]
+initial_module = NodePath("../InteriorModuleFour")
+
+[node name="InteriorModuleFour" parent="World" unique_id=587418055 instance=ExtResource("4_t2mm3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.349374)
 
 [node name="Players" type="Node3D" parent="World" unique_id=2036357205]
 
 [node name="SimplePlayer3D" parent="World/Players" unique_id=1244426181 instance=ExtResource("1_0hj14")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.464055, 0)
+
+[node name="AudioListener3D" type="AudioListener3D" parent="World/Players/SimplePlayer3D" unique_id=766903680]
+current = true
 
 [node name="WorldItems" type="Node3D" parent="World" unique_id=899949824 groups=["world_items"]]
 
 [node name="TorchLight3d" parent="World/WorldItems" unique_id=1202453747 instance=ExtResource("3_uqocf")]
-transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -7.193883, 1.0726562, -9.77714)
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -2.4920626, 1.0726562, 1.9497547)
 
 [node name="Key" parent="World/WorldItems" unique_id=439195337 instance=ExtResource("4_bw2xn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.129597, 0.15, -19.902863)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39950943, 0.15, 2.3659267)
 
 [node name="GrenadeLauncher" parent="World/WorldItems" unique_id=880502775 instance=ExtResource("6_opgqk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0701985, 0.39715362, -14.917861)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.462089, 0.39715362, 2.334052)
 
 [node name="Door" parent="." unique_id=1790294579 instance=ExtResource("5_wfa6s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0630018, -2.3841858e-07, -19.232635)
@@ -70,3 +75,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0630018, -2.3841858e-07, -
 [node name="Door2" parent="." unique_id=1901584543 instance=ExtResource("5_wfa6s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2918673, -4.7683716e-07, -19.365421)
 is_locked = true
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1594825251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.79735)
+autoplay = true
+bus = &"Capture"
+
+[editable path="World/Players/SimplePlayer3D"]
