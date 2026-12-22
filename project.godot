@@ -20,6 +20,11 @@ run/main_scene="uid://00tnqbifdawx"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://cuqtsup3i0fm5"
 
+[audio]
+
+buses/default_bus_layout="uid://bdbw4joby5j5g"
+driver/enable_input=true
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/mds_test/plugin.cfg")
