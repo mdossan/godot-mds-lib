@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dnq0mwts01ix0"]
+
+[ext_resource type="Script" uid="uid://0q8ej4rqfycu" path="res://sandboxes/interior_module_three.gd" id="1_kp7x8"]
+[ext_resource type="PackedScene" uid="uid://cxutx60j83stv" path="res://sandboxes/interior_module.tscn" id="1_o118p"]
+[ext_resource type="PackedScene" uid="uid://dojttmpt0etfl" path="res://sandboxes/connector_target.tscn" id="2_yg40d"]
+
+[node name="InteriorModuleThree" unique_id=587418055 instance=ExtResource("1_o118p")]
+script = ExtResource("1_kp7x8")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." index="1" unique_id=1773419003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+size = Vector3(10, 0.1, 4)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." index="2" unique_id=220753456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+size = Vector3(4, 0.1, 4)
+
+[node name="ConnectorTarget1" parent="." index="3" unique_id=815779332 instance=ExtResource("2_yg40d")]
+unique_name_in_owner = true
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 4.999999, 0, -6.0000005)
+
+[node name="ConnectorTarget2" parent="." index="4" unique_id=1528047061 instance=ExtResource("2_yg40d")]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.0000005, 0, -6)
