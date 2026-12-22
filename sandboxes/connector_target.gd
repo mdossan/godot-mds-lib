@@ -1,0 +1,1 @@
+class_name ConnectorTarget extends Node3D
