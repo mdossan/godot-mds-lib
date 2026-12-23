@@ -14,4 +14,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	should_compute_placement = false
 	var overlapping_areas := module_area.get_overlapping_areas()
+	if not overlapping_areas.is_empty():
+		var are = overlapping_areas.get(0)
+		var o = are.owner
+		print(o)
 	placement_checked.emit(overlapping_areas.is_empty())

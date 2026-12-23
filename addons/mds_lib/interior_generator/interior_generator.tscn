@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://gx3us16b20r"]
 
-[ext_resource type="Script" uid="uid://ix33jddegmo0" path="res://sandboxes/interior_generator.gd" id="1_mu6jr"]
+[ext_resource type="Script" uid="uid://ix33jddegmo0" path="res://addons/mds_lib/interior_generator/interior_generator.gd" id="1_mu6jr"]
 
 [node name="InteriorGenerator" type="Node3D" unique_id=733424132]
 script = ExtResource("1_mu6jr")

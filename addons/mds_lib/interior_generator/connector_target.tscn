@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dojttmpt0etfl"]
 
-[ext_resource type="Script" uid="uid://dw62eotxamqy1" path="res://sandboxes/connector_target.gd" id="1_ivirn"]
+[ext_resource type="Script" uid="uid://dw62eotxamqy1" path="res://addons/mds_lib/interior_generator/connector_target.gd" id="1_ivirn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kw761"]
 albedo_color = Color(1, 0.9413334, 0.120000005, 1)

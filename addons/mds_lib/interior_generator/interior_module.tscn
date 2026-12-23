@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cxutx60j83stv"]
 
-[ext_resource type="Script" uid="uid://d2l3edtobqcu5" path="res://sandboxes/interior_module.gd" id="1_jve2m"]
+[ext_resource type="Script" uid="uid://d2l3edtobqcu5" path="res://addons/mds_lib/interior_generator/interior_module.gd" id="1_jve2m"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jve2m"]
 size = Vector3(10, 3, 10)
