@@ -2,7 +2,18 @@
 
 [ext_resource type="Script" uid="uid://d2l3edtobqcu5" path="res://sandboxes/interior_module.gd" id="1_jve2m"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jve2m"]
+size = Vector3(10, 3, 10)
+
 [node name="InteriorModule" type="Node3D" unique_id=662688303]
 script = ExtResource("1_jve2m")
 
-[node name="ShouldBeAvailableInAllModule" type="Node3D" parent="." unique_id=1501270480]
+[node name="ModuleArea" type="Area3D" parent="." unique_id=1069401206]
+unique_name_in_owner = true
+collision_layer = 1048576
+collision_mask = 1048576
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ModuleArea" unique_id=1186867003]
+shape = SubResource("BoxShape3D_jve2m")
+
+[connection signal="area_entered" from="ModuleArea" to="." method="_on_area_entered"]
