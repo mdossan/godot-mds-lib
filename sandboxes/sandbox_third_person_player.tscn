@@ -54,6 +54,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.349374)
 
 [node name="SimplePlayer3D" parent="World/Players" unique_id=1244426181 instance=ExtResource("1_0hj14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.464055, 0)
+floor_max_angle = 1.3962634
 
 [node name="AudioListener3D" type="AudioListener3D" parent="World/Players/SimplePlayer3D" unique_id=766903680]
 current = true
