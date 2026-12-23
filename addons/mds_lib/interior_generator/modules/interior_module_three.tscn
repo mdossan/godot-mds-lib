@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dnq0mwts01ix0"]
 
 [ext_resource type="Script" uid="uid://0q8ej4rqfycu" path="res://addons/mds_lib/interior_generator/modules/interior_module_three.gd" id="1_igmj6"]
-[ext_resource type="PackedScene" uid="uid://dojttmpt0etfl" path="res://addons/mds_lib/interior_generator/connector_target.tscn" id="2_vis72"]
 [ext_resource type="PackedScene" uid="uid://cxutx60j83stv" path="res://addons/mds_lib/interior_generator/interior_module.tscn" id="1_o118p"]
+[ext_resource type="PackedScene" uid="uid://dojttmpt0etfl" path="res://addons/mds_lib/interior_generator/connector_target.tscn" id="2_vis72"]
+[ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://addons/props/door/door.tscn" id="4_mf3o8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yg40d"]
 size = Vector3(9.714478, 5, 7.798584)
@@ -12,10 +13,12 @@ script = ExtResource("1_igmj6")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." index="0" unique_id=1773419003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+use_collision = true
 size = Vector3(10, 0.1, 4)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." index="1" unique_id=220753456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+use_collision = true
 size = Vector3(4, 0.1, 4)
 
 [node name="ConnectorTarget1" parent="." index="2" unique_id=815779332 instance=ExtResource("2_vis72")]
@@ -25,6 +28,12 @@ transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 4.99
 [node name="ConnectorTarget2" parent="." index="3" unique_id=1528047061 instance=ExtResource("2_vis72")]
 unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.0000005, 0, -6)
+
+[node name="Door" parent="." index="4" unique_id=1790294579 instance=ExtResource("4_mf3o8")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.9417224, 0.05, -5.5197916)
+
+[node name="Door2" parent="." index="5" unique_id=1405809953 instance=ExtResource("4_mf3o8")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.974871, 0.05, -5.519791)
 
 [node name="CollisionShape3D" parent="ModuleArea" parent_id_path=PackedInt32Array(1069401206) index="0" unique_id=1186867003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015319824, 2, -4.0081787)
