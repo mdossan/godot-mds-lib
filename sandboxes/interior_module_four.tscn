@@ -4,22 +4,29 @@
 [ext_resource type="PackedScene" uid="uid://cxutx60j83stv" path="res://sandboxes/interior_module.tscn" id="1_o118p"]
 [ext_resource type="PackedScene" uid="uid://dojttmpt0etfl" path="res://sandboxes/connector_target.tscn" id="2_lmt14"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_qg6oe"]
+size = Vector3(10, 4, 9.945801)
+
 [node name="InteriorModuleFour" unique_id=22583774 instance=ExtResource("1_o118p")]
 script = ExtResource("1_1le6u")
 metadata/_custom_type_script = "uid://d2l3edtobqcu5"
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." index="1" unique_id=1773419003]
+[node name="CSGBox3D" type="CSGBox3D" parent="." index="0" unique_id=1773419003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0446167, -5)
 size = Vector3(10, 0.1, 10)
 
-[node name="ConnectorTarget2" parent="." index="2" unique_id=1528047061 instance=ExtResource("2_lmt14")]
+[node name="ConnectorTarget2" parent="." index="1" unique_id=1528047061 instance=ExtResource("2_lmt14")]
 unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, -5)
 
-[node name="ConnectorTarget3" parent="." index="3" unique_id=452597263 instance=ExtResource("2_lmt14")]
+[node name="ConnectorTarget3" parent="." index="2" unique_id=452597263 instance=ExtResource("2_lmt14")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
 
-[node name="ConnectorTarget4" parent="." index="4" unique_id=650681962 instance=ExtResource("2_lmt14")]
+[node name="ConnectorTarget4" parent="." index="3" unique_id=650681962 instance=ExtResource("2_lmt14")]
 unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, 0, -5)
+
+[node name="CollisionShape3D" parent="ModuleArea" parent_id_path=PackedInt32Array(1069401206) index="0" unique_id=1186867003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.0270996)
+shape = SubResource("BoxShape3D_qg6oe")
