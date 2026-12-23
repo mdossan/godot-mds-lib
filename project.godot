@@ -148,6 +148,7 @@ previous_item={
 3d_physics/layer_18="door"
 3d_physics/layer_19="notifier"
 3d_physics/layer_20="notifier_detector"
+3d_physics/layer_21="ModuleArea"
 
 [physics]
 
