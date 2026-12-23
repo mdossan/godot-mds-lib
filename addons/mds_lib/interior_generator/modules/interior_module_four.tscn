@@ -13,6 +13,7 @@ metadata/_custom_type_script = "uid://d2l3edtobqcu5"
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." index="0" unique_id=1773419003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0446167, -5)
+use_collision = true
 size = Vector3(10, 0.1, 10)
 
 [node name="ConnectorTarget1" parent="." index="1" unique_id=1528047061 instance=ExtResource("2_kv1ge")]
