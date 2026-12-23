@@ -13,7 +13,7 @@ var module_scenes: Array[PackedScene] = [
 ]
 
 func _ready() -> void:
-	explore_connectors_and_spawn_module(initial_module, 1, 6)
+	explore_connectors_and_spawn_module(initial_module, 1, 60)
 
 func explore_connectors_and_spawn_module(module: InteriorModule, depth: int, max_depth: int) -> void:
 	if depth == max_depth:
@@ -25,7 +25,12 @@ func explore_connectors_and_spawn_module(module: InteriorModule, depth: int, max
 		add_child(child_module)
 		child_module.global_position = connector_target.global_position
 		child_module.global_rotation = connector_target.global_rotation
-		explore_connectors_and_spawn_module(child_module, depth + 1, max_depth)
+		
+		var is_valid = await child_module.placement_checked
+		if is_valid:
+			explore_connectors_and_spawn_module(child_module, depth + 1, max_depth)
+		else:
+			child_module.call_deferred("queue_free")
 
 func get_random_module_scene() -> PackedScene:
 	return module_scenes.pick_random()
