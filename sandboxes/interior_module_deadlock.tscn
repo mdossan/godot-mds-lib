@@ -3,13 +3,20 @@
 [ext_resource type="Script" uid="uid://e5vtebfydct7" path="res://sandboxes/interior_module_deadlock.gd" id="1_2yt00"]
 [ext_resource type="PackedScene" uid="uid://cxutx60j83stv" path="res://sandboxes/interior_module.tscn" id="1_o118p"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_2yt00"]
+size = Vector3(10, 6, 9.891602)
+
 [node name="InteriorModuleDeadLock" unique_id=587418055 instance=ExtResource("1_o118p")]
 script = ExtResource("1_2yt00")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." index="1" unique_id=1773419003]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0446167, -5.004493)
+[node name="CSGBox3D" type="CSGBox3D" parent="." index="0" unique_id=1773419003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
 size = Vector3(10, 0.1, 10)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." index="2" unique_id=1259625343]
+[node name="CSGBox3D2" type="CSGBox3D" parent="." index="1" unique_id=1259625343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.405383, -9.504494)
 size = Vector3(10, 5, 1)
+
+[node name="CollisionShape3D" parent="ModuleArea" parent_id_path=PackedInt32Array(1069401206) index="0" unique_id=1186867003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -5.054199)
+shape = SubResource("BoxShape3D_2yt00")
