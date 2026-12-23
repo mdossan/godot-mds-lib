@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b5mi7kasy2d6p"]
+
+[ext_resource type="PackedScene" uid="uid://geeddx1ugttx" path="res://addons/mds_test/test_scene/test_scene.tscn" id="1_3v10f"]
+[ext_resource type="PackedScene" uid="uid://ihue3s1jgxyf" path="res://addons/mds_lib/interior_generator/modules/interior_module_four.tscn" id="2_qajak"]
+[ext_resource type="Script" uid="uid://citrieoh5w5o" path="res://tests/interior_generator/test_interior_generator.gd" id="2_xk3fp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3v10f"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_qajak"]
+sky_material = SubResource("ProceduralSkyMaterial_3v10f")
+
+[sub_resource type="Environment" id="Environment_xk3fp"]
+background_mode = 2
+sky = SubResource("Sky_qajak")
+tonemap_mode = 2
+
+[node name="TestInteriorGenerator" unique_id=2082957231 instance=ExtResource("1_3v10f")]
+script = ExtResource("2_xk3fp")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=725346294]
+environment = SubResource("Environment_xk3fp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="1" unique_id=163451110]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." index="2" unique_id=464309874]
+transform = Transform3D(1, 0, 0, 0, 0.97536474, 0.22059837, 0, -0.22059837, 0.97536474, 0, 3.2031116, 3.5298018)
+
+[node name="Modules" type="Node3D" parent="." index="3" unique_id=1823404708]
+unique_name_in_owner = true
+
+[node name="InteriorModuleFour" parent="Modules" index="0" unique_id=22583774 instance=ExtResource("2_qajak")]
+unique_name_in_owner = true
+
+[editable path="Modules/InteriorModuleFour"]
