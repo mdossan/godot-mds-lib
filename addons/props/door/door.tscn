@@ -18,15 +18,16 @@ size = Vector3(1.5, 3, 0.06)
 [node name="Door" type="Node3D" unique_id=1790294579]
 script = ExtResource("1_t33r3")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=418842623]
+[node name="DoorMesh" type="MeshInstance3D" parent="." unique_id=418842623]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.5, 0)
 mesh = SubResource("BoxMesh_bryyi")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=144118486]
+[node name="StaticBody3D" type="StaticBody3D" parent="DoorMesh" unique_id=144118486]
 collision_layer = 131072
 collision_mask = 65537
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1133981253]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorMesh/StaticBody3D" unique_id=1133981253]
 shape = SubResource("BoxShape3D_t33r3")
 
 [node name="Interactable3D" parent="." unique_id=1823960004 node_paths=PackedStringArray("parent") instance=ExtResource("2_tht43")]

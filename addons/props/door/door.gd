@@ -8,6 +8,7 @@ signal unlocked_signal
 @export var is_locked: bool = false
 
 @onready var notifier_3d: Notifier3D = %Notifier3D
+@onready var door_mesh: MeshInstance3D = %DoorMesh
 
 var notices: Dictionary[String, String] = {
 	"OPENABLE": "Press E to open",
@@ -25,11 +26,17 @@ func set_is_open(new_is_open: bool) -> void:
 	
 	is_open = new_is_open
 	if is_open:
-		rotation_degrees.y = 90
-		openned.emit()
+		open()
 	else:
-		rotation_degrees.y = 0
+		close()
 	compute_notice()
+
+func open() -> void:
+	door_mesh.rotation_degrees.y = 90
+	openned.emit()
+
+func close() -> void:
+	door_mesh.rotation_degrees.y = 0
 
 func _on_interaction(_actor: Node) -> void:
 	set_is_open(!is_open)
