@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0q8ej4rqfycu" path="res://addons/mds_lib/interior_generator/modules/interior_module_three.gd" id="1_igmj6"]
 [ext_resource type="PackedScene" uid="uid://cxutx60j83stv" path="res://addons/mds_lib/interior_generator/interior_module.tscn" id="1_o118p"]
-[ext_resource type="PackedScene" uid="uid://dojttmpt0etfl" path="res://addons/mds_lib/interior_generator/connector_target.tscn" id="2_vis72"]
+[ext_resource type="PackedScene" uid="uid://dojttmpt0etfl" path="res://addons/mds_lib/interior_generator/module_connector.tscn" id="2_vis72"]
 [ext_resource type="PackedScene" uid="uid://broixwbb83ltk" path="res://addons/props/door/door.tscn" id="4_mf3o8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yg40d"]

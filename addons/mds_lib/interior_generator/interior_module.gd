@@ -6,7 +6,7 @@ signal placement_checked(is_placement_valid: bool)
 
 var should_compute_placement: bool = true
 
-func get_connectors() -> Array[ConnectorTarget]:
+func get_connectors() -> Array[ModuleConnector]:
 	return []
 
 func _physics_process(_delta: float) -> void:

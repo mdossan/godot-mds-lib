@@ -1,0 +1,1 @@
+class_name ModuleConnector extends Node3D

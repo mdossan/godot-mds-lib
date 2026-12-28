@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cxutx60j83stv" path="res://addons/mds_lib/interior_generator/interior_module.tscn" id="1_o118p"]
 [ext_resource type="Script" uid="uid://dm1e4rpmeqc6u" path="res://addons/mds_lib/interior_generator/modules/interior_module_four.gd" id="1_q31vl"]
-[ext_resource type="PackedScene" uid="uid://dojttmpt0etfl" path="res://addons/mds_lib/interior_generator/connector_target.tscn" id="2_kv1ge"]
+[ext_resource type="PackedScene" uid="uid://dojttmpt0etfl" path="res://addons/mds_lib/interior_generator/module_connector.tscn" id="2_kv1ge"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qg6oe"]
 size = Vector3(9.854126, 4, 9.88208)

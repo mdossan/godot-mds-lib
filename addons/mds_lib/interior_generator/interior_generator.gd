@@ -29,7 +29,7 @@ func spawn_random_module_for_each_connector(module: InteriorModule, depth: int, 
 		if is_valid:
 			await spawn_random_module_for_each_connector(new_module, depth + 1, max_depth)
 
-func spawn_random_module_at_connector(connector: ConnectorTarget) -> Array:
+func spawn_random_module_at_connector(connector: ModuleConnector) -> Array:
 	var random_indexes: Array[int] = get_module_indexes_in_random_order()
 	for index in random_indexes:
 		var random_module_scene: PackedScene = module_scenes[index]
@@ -46,7 +46,7 @@ func spawn_random_module_at_connector(connector: ConnectorTarget) -> Array:
 		await new_module.tree_exited 
 	return [false, null]
 
-static func spawn_module_and_check_placement(connector: ConnectorTarget, module_scene: PackedScene, node_destination: Node3D) -> Array:
+static func spawn_module_and_check_placement(connector: ModuleConnector, module_scene: PackedScene, node_destination: Node3D) -> Array:
 	var module: InteriorModule = module_scene.instantiate()
 	module.position = connector.global_position
 	module.rotation = connector.global_rotation

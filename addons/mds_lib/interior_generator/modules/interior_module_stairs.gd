@@ -1,6 +1,6 @@
 extends InteriorModule
 
-func get_connectors() -> Array[ConnectorTarget]:
+func get_connectors() -> Array[ModuleConnector]:
 	return [
 		%ConnectorTarget1,
 		%ConnectorTarget2,
