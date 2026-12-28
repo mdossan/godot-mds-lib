@@ -25,6 +25,10 @@ config/icon="uid://cuqtsup3i0fm5"
 buses/default_bus_layout="uid://bdbw4joby5j5g"
 driver/enable_input=true
 
+[display]
+
+window/size/mode=3
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/mds_test/plugin.cfg")
